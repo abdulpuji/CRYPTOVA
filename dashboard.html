@@ -54,13 +54,55 @@
     </div>
 
     <div class="card">
-        <h3>My Assets</h3>
-        <p>Belum ada aset crypto.</p>
-        <button>Add Asset</button>
+    <h3>My Assets</h3>
+    <p>Belum ada aset crypto.</p>
+
+    <button onclick="showAssetForm()">Add Asset</button>
+
+    <div id="assetForm" style="display:none; margin-top:20px;">
+        <h3>Add New Asset</h3>
+
+        <input
+            type="text"
+            id="coinName"
+            placeholder="Coin Name (Bitcoin)"
+        >
+
+        <input
+            type="text"
+            id="symbol"
+            placeholder="Symbol (BTC)"
+        >
+
+        <input
+            type="number"
+            id="quantity"
+            placeholder="Quantity"
+            step="any"
+        >
+
+        <input
+            type="number"
+            id="buyPrice"
+            placeholder="Buy Price"
+            step="any"
+        >
+
+        <button onclick="saveAsset()">Save Asset</button>
     </div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase.js"></script>
 
+<script>
+    function showAssetForm() {
+        document.getElementById("assetForm").style.display = "block";
+    }
+
+    function saveAsset() {
+        alert("Form Add Asset berhasil dibuka!");
+    }
+</script>
 </body>
 </html>
