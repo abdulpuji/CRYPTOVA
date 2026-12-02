@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CRYPTOVA</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #080d18;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #00e6a0;
+        }
+
+        .card {
+            background: #151e30;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .balance {
+            color: #00e6a0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #00e6a0;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CRYPTOVA</h1>
+    <h2>My Dashboard</h2>
+
+    <div class="card">
+        <h3>Total Portfolio</h3>
+        <p class="balance">$0.00</p>
+        <p>Welcome to your crypto portfolio!</p>
+    </div>
+
+    <div class="card">
+        <h3>My Assets</h3>
+        <p>Belum ada aset crypto.</p>
+        <button>Add Asset</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+</body>
+</html>
