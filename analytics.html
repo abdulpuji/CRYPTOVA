@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analytics - CRYPTOVA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d18;color:#e8eefc;font-family:Arial,sans-serif;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
+.logo{font-size:23px;font-weight:900;color:#38bdf8;letter-spacing:2px}
+a{color:#38bdf8;text-decoration:none}
+button{background:#17243a;color:white;border:1px solid #334967;padding:11px 16px;border-radius:9px;cursor:pointer}
+.container{max-width:1100px;margin:auto}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#8998b2;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#111c2e;border:1px solid #22334d;border-radius:15px;padding:20px;margin-bottom:18px}
+.card small{color:#93a4bd}
+.value{font-size:25px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
+.chart{height:300px;position:relative}
+.status{color:#93a4bd;font-size:13px;margin-top:12px}
+@media(max-width:650px){body{padding:15px}.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">CRYPTOVA</div>
+<div style="display:flex;gap:10px">
+<a href="dashboard.html"><button>Dashboard</button></a>
+<button id="logoutBtn">Logout</button>
+</div>
+</header>
+
+<h1>Portfolio Analytics</h1>
+<p class="sub">Analisis aset dan komposisi portofolio kamu.</p>
+
+<div class="grid">
+<div class="card">
+<small>Total Aset</small>
+<div class="value" id="assetCount">0</div>
+</div>
+<div class="card">
+<small>Total Kuantitas</small>
+<div class="value" id="totalQuantity">0</div>
+</div>
+<div class="card">
+<small>Jumlah Jenis Aset</small>
+<div class="value" id="coinCount">0</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Komposisi Portofolio</h3>
+<div class="chart"><canvas id="allocationChart"></canvas></div>
+</div>
+
+<div class="card">
+<h3>Daftar Aset</h3>
+<div id="assetList">Memuat data...</div>
+<p class="status" id="status"></p>
+</div>
+</div>
+
+<script>
+(async function(){
+const status=document.getElementById("status");
+
+if(typeof supabaseClient==="undefined"){
+status.textContent="Supabase belum terhubung. Periksa supabase.js.";
+return;
+}
+
+const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+
+if(sessionError||!session){
+location.href="login.html";
+return;
+}
+
+document.getElementById("logoutBtn").onclick=async()=>{
+await supabaseClient.auth.signOut();
+location.href="login.html";
+};
+
+const {data:assets,error}=await supabaseClient
+.from("portfolio_assets")
+.select("coin_name,symbol,quantity,buy_price")
+.eq("user_id",session.user.id);
+
+if(error){
+status.textContent="Gagal memuat aset: "+error.message;
+document.getElementById("assetList").textContent="Data tidak dapat dimuat.";
+return;
+}
+
+const rows=assets||[];
+const totalQuantity=rows.reduce((sum,a)=>sum+Number(a.quantity||0),0);
+const coins=new Set(rows.map(a=>a.symbol)).size;
+
+document.getElementById("assetCount").textContent=rows.length;
+document.getElementById("totalQuantity").textContent=totalQuantity.toLocaleString("id-ID");
+document.getElementById("coinCount").textContent=coins;
+
+const list=document.getElementById("assetList");
+
+if(!rows.length){
+list.textContent="Belum ada aset. Tambahkan aset melalui Dashboard.";
+}else{
+list.innerHTML=rows.map(a=>`
+<div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #26364d">
+<div><b>${escapeHTML(a.coin_name)}</b><br><small>${escapeHTML(a.symbol)}</small></div>
+<div style="text-align:right">${Number(a.quantity).toLocaleString("id-ID")}<br><small>Jumlah unit</small></div>
+</div>`).join("");
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+const grouped={};
+rows.forEach(a=>{
+const symbol=a.symbol||"Unknown";
+grouped[symbol]=(grouped[symbol]||0)+Number(a.quantity||0);
+});
+
+new Chart(document.getElementById("allocationChart"),{
+type:"doughnut",
+data:{
+labels:Object.keys(grouped),
+datasets:[{data:Object.values(grouped),borderWidth:2,borderColor:"#111c2e"}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{legend:{position:"bottom",labels:{color:"#dce7fa"}}}
+}
+});
+
+status.textContent="Analytics berhasil dimuat.";
+})();
+</script>
+</body>
+</html>
