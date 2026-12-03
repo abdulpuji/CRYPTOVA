@@ -142,7 +142,10 @@ button{padding:11px 14px}
 <section class="section" id="transactionSection">
     <div class="section-top">
         <div><h2>Transaction History</h2><p class="muted">Catat dan lihat riwayat transaksi portfolio kamu.</p></div>
-        <span class="muted" id="transactionCount">0 transaksi</span>
+        <div class="section-buttons">
+            <button class="export-btn" id="exportTransactionBtn">↓ Export Transaction CSV</button>
+            <span class="muted" id="transactionCount">0 transaksi</span>
+        </div>
     </div>
     <form id="transactionForm">
         <label>Transaction Type</label>
@@ -190,7 +193,7 @@ button{padding:11px 14px}
 const API="https://api.coinpaprika.com/v1";
 const COINS={BTC:"btc-bitcoin",ETH:"eth-ethereum",USDT:"usdt-tether",BNB:"bnb-binance-coin",SOL:"sol-solana",XRP:"xrp-xrp",ADA:"ada-cardano",DOGE:"doge-dogecoin",TRX:"trx-tron",TON:"ton-toncoin",LINK:"link-chainlink",AVAX:"avax-avalanche",DOT:"dot-polkadot",LTC:"ltc-litecoin",BCH:"bch-bitcoin-cash",XLM:"xlm-stellar",SHIB:"shib-shiba-inu",UNI:"uni-uniswap",NEAR:"near-near-protocol",SUI:"sui-sui"};
 const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
-let currentUser=null,assets=[],prices={},editingAssetId=null,allocationChart=null,historyChart=null;
+let currentUser=null,assets=[],prices={},transactions=[],editingAssetId=null,allocationChart=null,historyChart=null;
 const priceCache={},priceRequests={},CACHE_DURATION=60000;
 
 function formatPrice(value){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:8}).format(value)}
@@ -275,63 +278,60 @@ function renderAssets(){
  renderPortfolioCharts();
 }
 
-/* FITUR EXPORT PORTFOLIO CSV */
+/* EXPORT PORTFOLIO CSV */
 function exportPortfolioCSV(){
- if(!assets.length){
-  alert("Belum ada aset untuk diekspor.");
+ if(!assets.length){alert("Belum ada aset untuk diekspor.");return}
+ const headers=["Coin Name","Symbol","Quantity","Buy Price USD","Market Price USD","Market Value USD","24h Change Percent","Created At"];
+ const escapeCSV=value=>`"${String(value??"").replace(/"/g,'""')}"`;
+ const rows=assets.map(a=>{
+  const price=prices[a.symbol.toUpperCase()],quantity=Number(a.quantity);
+  return [a.coin_name,a.symbol,quantity,Number(a.buy_price),price?.price??"",price?quantity*price.price:"",price?.change??"",a.created_at?new Date(a.created_at).toLocaleString("id-ID"):""].map(escapeCSV).join(",");
+ });
+ downloadCSV(headers,rows,"portfolio");
+}
+
+/* EXPORT TRANSACTION HISTORY CSV */
+function exportTransactionCSV(){
+ if(!transactions.length){
+  alert("Belum ada riwayat transaksi untuk diekspor.");
   return;
  }
 
- const headers=[
-  "Coin Name",
-  "Symbol",
-  "Quantity",
-  "Buy Price USD",
-  "Market Price USD",
-  "Market Value USD",
-  "24h Change Percent",
-  "Created At"
- ];
+ const headers=["Date","Coin Name","Symbol","Transaction Type","Quantity","Price USD","Total USD"];
 
- const escapeCSV=value=>{
-  const text=String(value??"");
-  return `"${text.replace(/"/g,'""')}"`;
- };
+ const escapeCSV=value=>`"${String(value??"").replace(/"/g,'""')}"`;
 
- const rows=assets.map(a=>{
-  const price=prices[a.symbol.toUpperCase()];
-  const quantity=Number(a.quantity);
-  const marketPrice=price?.price??"";
-  const marketValue=price?quantity*price.price:"";
-  const change=price?.change??"";
+ const rows=transactions.map(t=>[
+  t.created_at?new Date(t.created_at).toLocaleString("id-ID"):"",
+  t.coin_name,
+  t.symbol,
+  t.transaction_type,
+  Number(t.quantity),
+  Number(t.price),
+  Number(t.total)
+ ].map(escapeCSV).join(","));
 
-  return [
-   a.coin_name,
-   a.symbol,
-   quantity,
-   Number(a.buy_price),
-   marketPrice,
-   marketValue,
-   change,
-   a.created_at?new Date(a.created_at).toLocaleString("id-ID"):""
-  ].map(escapeCSV).join(",");
- });
+ downloadCSV(headers,rows,"transactions");
+}
 
- const csv="\uFEFF"+[headers.map(escapeCSV).join(","),...rows].join("\r\n");
+/* FUNGSI DOWNLOAD CSV */
+function downloadCSV(headers,rows,type){
+ const csv="\uFEFF"+[headers.map(value=>`"${String(value).replace(/"/g,'""')}"`).join(","),...rows].join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
  const url=URL.createObjectURL(blob);
  const link=document.createElement("a");
  const date=new Date().toISOString().slice(0,10);
 
  link.href=url;
- link.download=`CRYPTOVA-portfolio-${date}.csv`;
+ link.download=`CRYPTOVA-${type}-${date}.csv`;
  document.body.appendChild(link);
  link.click();
  link.remove();
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 document.getElementById("exportCsvBtn").addEventListener("click",exportPortfolioCSV);
+document.getElementById("exportTransactionBtn").addEventListener("click",exportTransactionCSV);
 
 async function loadMarketWatch(force=false){
  const list=document.getElementById("marketList"),status=document.getElementById("marketStatus"),button=document.getElementById("refreshMarketBtn");
@@ -348,8 +348,11 @@ async function loadMarketWatch(force=false){
 async function loadTransactions(){
  const list=document.getElementById("transactionList"),message=document.getElementById("transactionMessage");
  const {data,error}=await supabaseClient.from("portfolio_transactions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
- if(error){list.replaceChildren();const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Gagal memuat transaksi: "+error.message;r.appendChild(c);list.appendChild(r);message.textContent="Periksa tabel dan kebijakan RLS Supabase.";return}
- const rows=data||[];document.getElementById("transactionCount").textContent=rows.length+" transaksi";list.replaceChildren();
+ if(error){list.replaceChildren();const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Gagal memuat transaksi: "+error.message;r.appendChild(c);list.appendChild(r);message.textContent="Periksa tabel dan kebijakan RLS Supabase.";transactions=[];return}
+ const rows=data||[];
+ transactions=rows;
+ document.getElementById("transactionCount").textContent=rows.length+" transaksi";
+ list.replaceChildren();
  if(!rows.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Belum ada riwayat transaksi.";r.appendChild(c);list.appendChild(r);return}
  rows.forEach(a=>{const r=document.createElement("tr"),values=[new Date(a.created_at).toLocaleString("id-ID"),`${a.coin_name} (${a.symbol})`,a.transaction_type,Number(a.quantity).toLocaleString("en-US"),formatPrice(Number(a.price)),money.format(Number(a.total))];values.forEach((v,i)=>{const c=document.createElement("td");c.textContent=v;if(i===2)c.className=a.transaction_type==="BUY"?"transaction-buy":"transaction-sell";r.appendChild(c)});list.appendChild(r)});
  message.textContent="";
@@ -372,16 +375,32 @@ function editAsset(a){
  document.getElementById("saveBtn").textContent="Update Asset";document.getElementById("formMessage").textContent="";
  document.getElementById("assetForm").style.display="block";document.getElementById("assetForm").scrollIntoView({behavior:"smooth"});
 }
-function resetAssetFormMode(){editingAssetId=null;document.getElementById("formTitle").textContent="Add New Asset";document.getElementById("saveBtn").textContent="Save Asset";document.getElementById("addAssetForm").reset()}
+
+function resetAssetFormMode(){
+ editingAssetId=null;
+ document.getElementById("formTitle").textContent="Add New Asset";
+ document.getElementById("saveBtn").textContent="Save Asset";
+ document.getElementById("addAssetForm").reset();
+}
 
 async function deleteAsset(id){
  if(!confirm("Yakin ingin menghapus aset ini?"))return;
  const {error}=await supabaseClient.from("portfolio_assets").delete().eq("id",id).eq("user_id",currentUser.id);
- if(error){alert("Gagal menghapus: "+error.message);return}await loadAssets();
+ if(error){alert("Gagal menghapus: "+error.message);return}
+ await loadAssets();
 }
 
-document.getElementById("showFormBtn").onclick=()=>{resetAssetFormMode();document.getElementById("assetForm").style.display="block"};
-document.getElementById("cancelBtn").onclick=()=>{document.getElementById("assetForm").style.display="none";resetAssetFormMode();document.getElementById("formMessage").textContent=""};
+document.getElementById("showFormBtn").onclick=()=>{
+ resetAssetFormMode();
+ document.getElementById("assetForm").style.display="block";
+};
+
+document.getElementById("cancelBtn").onclick=()=>{
+ document.getElementById("assetForm").style.display="none";
+ resetAssetFormMode();
+ document.getElementById("formMessage").textContent="";
+};
+
 document.getElementById("exploreBtn").onclick=()=>document.getElementById("marketSection").scrollIntoView({behavior:"smooth"});
 
 document.getElementById("addAssetForm").addEventListener("submit",async e=>{
@@ -394,8 +413,11 @@ document.getElementById("addAssetForm").addEventListener("submit",async e=>{
   if(editingAssetId)result=await supabaseClient.from("portfolio_assets").update({coin_name:name,symbol,quantity,buy_price:buyPrice}).eq("id",editingAssetId).eq("user_id",currentUser.id);
   else result=await supabaseClient.from("portfolio_assets").insert([{user_id:currentUser.id,coin_name:name,symbol,quantity,buy_price:buyPrice}]);
   if(result.error)throw result.error;
-  const editing=Boolean(editingAssetId);resetAssetFormMode();message.textContent=editing?"Aset berhasil diperbarui!":"Aset berhasil disimpan!";
-  await loadAssets();setTimeout(()=>{document.getElementById("assetForm").style.display="none";message.textContent=""},1200);
+  const editing=Boolean(editingAssetId);
+  resetAssetFormMode();
+  message.textContent=editing?"Aset berhasil diperbarui!":"Aset berhasil disimpan!";
+  await loadAssets();
+  setTimeout(()=>{document.getElementById("assetForm").style.display="none";message.textContent=""},1200);
  }catch(e){message.textContent="Gagal menyimpan: "+e.message}
  finally{button.disabled=false}
 });
@@ -408,13 +430,22 @@ document.getElementById("refreshMarketBtn").onclick=async()=>{
 };
 
 document.getElementById("logoutBtn").onclick=async()=>{
- const {error}=await supabaseClient.auth.signOut();if(error){alert("Logout gagal: "+error.message);return}location.href="login.html";
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){alert("Logout gagal: "+error.message);return}
+ location.href="login.html";
 };
 
 async function startDashboard(){
- try{const loggedIn=await checkLogin();if(!loggedIn)return;await Promise.all([loadAssets(),loadMarketWatch(),loadTransactions()])}
- catch(e){console.error("Dashboard error:",e);document.getElementById("marketStatus").textContent="Terjadi kesalahan saat memuat dashboard."}
+ try{
+  const loggedIn=await checkLogin();
+  if(!loggedIn)return;
+  await Promise.all([loadAssets(),loadMarketWatch(),loadTransactions()]);
+ }catch(e){
+  console.error("Dashboard error:",e);
+  document.getElementById("marketStatus").textContent="Terjadi kesalahan saat memuat dashboard.";
+ }
 }
+
 startDashboard();
 </script>
 </body>
