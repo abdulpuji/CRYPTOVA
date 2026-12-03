@@ -100,9 +100,49 @@
         document.getElementById("assetForm").style.display = "block";
     }
 
-    function saveAsset() {
-        alert("Form Add Asset berhasil dibuka!");
+    async function saveAsset() {
+    const coinName = document.getElementById("coinName").value.trim();
+    const symbol = document.getElementById("symbol").value.trim().toUpperCase();
+    const quantity = Number(document.getElementById("quantity").value);
+    const buyPrice = Number(document.getElementById("buyPrice").value);
+
+    if (!coinName || !symbol || !quantity || !buyPrice ||
+        quantity <= 0 || buyPrice <= 0) {
+        alert("Mohon isi semua data dengan benar!");
+        return;
     }
+
+    const { data: { user }, error: userError } =
+        await supabaseClient.auth.getUser();
+
+    if (userError || !user) {
+        alert("Silakan login kembali!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("portfolio_assets")
+        .insert([{
+            user_id: user.id,
+            coin_name: coinName,
+            symbol: symbol,
+            quantity: quantity,
+            buy_price: buyPrice
+        }]);
+
+    if (error) {
+        alert("Gagal menyimpan: " + error.message);
+        return;
+    }
+
+    alert("Asset berhasil disimpan!");
+
+    document.getElementById("coinName").value = "";
+    document.getElementById("symbol").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("buyPrice").value = "";
+}
 </script>
 </body>
 </html>
