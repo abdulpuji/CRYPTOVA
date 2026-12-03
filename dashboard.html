@@ -60,8 +60,8 @@ footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
 @media(max-width:600px){
 header{padding:12px 17px}
 .logo{font-size:21px}
-.header-actions{gap:7px}
-.profile-link{padding:10px;font-size:12px}
+.header-actions{gap:6px}
+.profile-link{padding:9px 8px;font-size:10px}
 .logout{padding:10px;font-size:12px}
 main{margin-top:18px}
 .hero{min-height:250px;padding:22px;background-position:60% center}
@@ -76,18 +76,16 @@ button{padding:11px 14px}
 </head>
 
 <body>
-
 <header>
     <div class="logo">CRYPTOVA</div>
-
     <div class="header-actions">
+        <a href="analytics.html" class="profile-link">ANALYTICS</a>
         <a href="profile.html" class="profile-link">MY PROFILE</a>
         <button class="logout" id="logoutBtn">Logout</button>
     </div>
 </header>
 
 <main>
-
 <section class="hero">
     <div class="hero-content">
         <h1>Welcome to <span>CRYPTOVA</span></h1>
@@ -100,43 +98,24 @@ button{padding:11px 14px}
 <p class="subtitle">Ringkasan portfolio crypto kamu.</p>
 
 <div class="cards">
-    <div class="card">
-        <p>Total Modal</p>
-        <h2 id="totalCapital">$0.00</h2>
-        <span class="muted">Berdasarkan harga beli</span>
-    </div>
-    <div class="card">
-        <p>Estimasi Nilai Pasar</p>
-        <h2 id="marketValue">$0.00</h2>
-        <span class="muted">Berdasarkan harga terkini</span>
-    </div>
-    <div class="card">
-        <p>Total Aset</p>
-        <h2 id="assetCount">0</h2>
-        <span class="muted">Jenis aset tersimpan</span>
-    </div>
+    <div class="card"><p>Total Modal</p><h2 id="totalCapital">$0.00</h2><span class="muted">Berdasarkan harga beli</span></div>
+    <div class="card"><p>Estimasi Nilai Pasar</p><h2 id="marketValue">$0.00</h2><span class="muted">Berdasarkan harga terkini</span></div>
+    <div class="card"><p>Total Aset</p><h2 id="assetCount">0</h2><span class="muted">Jenis aset tersimpan</span></div>
 </div>
 
 <section class="section">
     <div class="section-top">
-        <div>
-            <h2>My Portfolio</h2>
-            <p class="muted">Daftar aset yang tersimpan di akunmu.</p>
-        </div>
+        <div><h2>My Portfolio</h2><p class="muted">Daftar aset yang tersimpan di akunmu.</p></div>
         <button id="showFormBtn">+ Add Asset</button>
     </div>
 
     <div id="assetForm">
         <h3 id="formTitle">Add New Asset</h3>
         <form id="addAssetForm">
-            <label>Coin Name</label>
-            <input id="coinName" placeholder="Bitcoin" required>
-            <label>Symbol</label>
-            <input id="symbol" placeholder="BTC" required>
-            <label>Quantity</label>
-            <input id="quantity" type="number" min="0.00000001" step="any" required>
-            <label>Buy Price (USD)</label>
-            <input id="buyPrice" type="number" min="0.00000001" step="any" required>
+            <label>Coin Name</label><input id="coinName" placeholder="Bitcoin" required>
+            <label>Symbol</label><input id="symbol" placeholder="BTC" required>
+            <label>Quantity</label><input id="quantity" type="number" min="0.00000001" step="any" required>
+            <label>Buy Price (USD)</label><input id="buyPrice" type="number" min="0.00000001" step="any" required>
             <button type="submit" id="saveBtn">Save Asset</button>
             <button type="button" id="cancelBtn" style="background:#475569">Cancel</button>
         </form>
@@ -145,15 +124,8 @@ button{padding:11px 14px}
 
     <div class="table-wrap">
         <table>
-            <thead>
-                <tr>
-                    <th>Coin</th><th>Quantity</th><th>Buy Price</th>
-                    <th>Market Price</th><th>24h</th><th>Market Value</th><th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="assetList">
-                <tr><td colspan="7">Memuat aset...</td></tr>
-            </tbody>
+            <thead><tr><th>Coin</th><th>Quantity</th><th>Buy Price</th><th>Market Price</th><th>24h</th><th>Market Value</th><th>Action</th></tr></thead>
+            <tbody id="assetList"><tr><td colspan="7">Memuat aset...</td></tr></tbody>
         </table>
     </div>
     <p id="assetMessage" class="message"></p>
@@ -162,39 +134,23 @@ button{padding:11px 14px}
 
 <section class="section" id="transactionSection">
     <div class="section-top">
-        <div>
-            <h2>Transaction History</h2>
-            <p class="muted">Catat dan lihat riwayat transaksi portfolio kamu.</p>
-        </div>
+        <div><h2>Transaction History</h2><p class="muted">Catat dan lihat riwayat transaksi portfolio kamu.</p></div>
         <span class="muted" id="transactionCount">0 transaksi</span>
     </div>
-
     <form id="transactionForm">
         <label>Transaction Type</label>
-        <select id="transactionType" required>
-            <option value="BUY">BUY</option>
-            <option value="SELL">SELL</option>
-        </select>
-        <label>Coin Name</label>
-        <input id="transactionCoin" placeholder="Bitcoin" required>
-        <label>Symbol</label>
-        <input id="transactionSymbol" placeholder="BTC" required>
-        <label>Quantity</label>
-        <input id="transactionQuantity" type="number" min="0.00000001" step="any" required>
-        <label>Price per Coin (USD)</label>
-        <input id="transactionPrice" type="number" min="0" step="any" required>
+        <select id="transactionType" required><option value="BUY">BUY</option><option value="SELL">SELL</option></select>
+        <label>Coin Name</label><input id="transactionCoin" placeholder="Bitcoin" required>
+        <label>Symbol</label><input id="transactionSymbol" placeholder="BTC" required>
+        <label>Quantity</label><input id="transactionQuantity" type="number" min="0.00000001" step="any" required>
+        <label>Price per Coin (USD)</label><input id="transactionPrice" type="number" min="0" step="any" required>
         <button type="submit" id="saveTransactionBtn">+ Save Transaction</button>
     </form>
-
     <p id="transactionMessage" class="message"></p>
     <div class="table-wrap">
         <table>
-            <thead>
-                <tr><th>Date</th><th>Coin</th><th>Type</th><th>Quantity</th><th>Price</th><th>Total</th></tr>
-            </thead>
-            <tbody id="transactionList">
-                <tr><td colspan="6">Memuat transaksi...</td></tr>
-            </tbody>
+            <thead><tr><th>Date</th><th>Coin</th><th>Type</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
+            <tbody id="transactionList"><tr><td colspan="6">Memuat transaksi...</td></tr></tbody>
         </table>
     </div>
 </section>
@@ -203,474 +159,198 @@ button{padding:11px 14px}
     <h2>Portfolio Analytics</h2>
     <p class="muted">Ringkasan distribusi aset dan riwayat nilai portofolio.</p>
     <div class="chart-grid">
-        <div class="chart-card">
-            <h3>Distribusi Aset</h3>
-            <canvas id="allocationChart"></canvas>
-        </div>
-        <div class="chart-card">
-            <h3>Perkembangan Portofolio</h3>
-            <canvas id="historyChart"></canvas>
-            <p class="muted">Riwayat tersimpan di browser/perangkat ini.</p>
-        </div>
+        <div class="chart-card"><h3>Distribusi Aset</h3><canvas id="allocationChart"></canvas></div>
+        <div class="chart-card"><h3>Perkembangan Portofolio</h3><canvas id="historyChart"></canvas><p class="muted">Riwayat tersimpan di browser/perangkat ini.</p></div>
     </div>
 </section>
 
 <section class="section" id="marketSection">
     <div class="section-top">
-        <div>
-            <h2>Market Watch</h2>
-            <p class="muted">Pantau harga pasar crypto dalam USD.</p>
-        </div>
+        <div><h2>Market Watch</h2><p class="muted">Pantau harga pasar crypto dalam USD.</p></div>
         <button id="refreshMarketBtn">↻ Refresh Market</button>
     </div>
     <p id="marketStatus" class="muted">Menunggu data pasar...</p>
     <div class="table-wrap">
-        <table>
-            <thead><tr><th>Coin</th><th>Price (USD)</th><th>24h Change</th></tr></thead>
-            <tbody id="marketList"><tr><td colspan="3">Menunggu data pasar...</td></tr></tbody>
-        </table>
+        <table><thead><tr><th>Coin</th><th>Price (USD)</th><th>24h Change</th></tr></thead>
+        <tbody id="marketList"><tr><td colspan="3">Menunggu data pasar...</td></tr></tbody></table>
     </div>
 </section>
-
 </main>
 
-<footer>
-    CRYPTOVA Portfolio Tracker<br>
-    Market data provided by
-    <a href="https://coinpaprika.com/" target="_blank" rel="noopener" style="color:#38bdf8">CoinPaprika</a>
-</footer>
+<footer>CRYPTOVA Portfolio Tracker<br>Market data provided by <a href="https://coinpaprika.com/" target="_blank" rel="noopener" style="color:#38bdf8">CoinPaprika</a></footer>
 
 <script>
-const API = "https://api.coinpaprika.com/v1";
+const API="https://api.coinpaprika.com/v1";
+const COINS={BTC:"btc-bitcoin",ETH:"eth-ethereum",USDT:"usdt-tether",BNB:"bnb-binance-coin",SOL:"sol-solana",XRP:"xrp-xrp",ADA:"ada-cardano",DOGE:"doge-dogecoin",TRX:"trx-tron",TON:"ton-toncoin",LINK:"link-chainlink",AVAX:"avax-avalanche",DOT:"dot-polkadot",LTC:"ltc-litecoin",BCH:"bch-bitcoin-cash",XLM:"xlm-stellar",SHIB:"shib-shiba-inu",UNI:"uni-uniswap",NEAR:"near-near-protocol",SUI:"sui-sui"};
+const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2});
+let currentUser=null,assets=[],prices={},editingAssetId=null,allocationChart=null,historyChart=null;
+const priceCache={},priceRequests={},CACHE_DURATION=60000;
 
-const COINS = {
-BTC:"btc-bitcoin",ETH:"eth-ethereum",USDT:"usdt-tether",
-BNB:"bnb-binance-coin",SOL:"sol-solana",XRP:"xrp-xrp",
-ADA:"ada-cardano",DOGE:"doge-dogecoin",TRX:"trx-tron",
-TON:"ton-toncoin",LINK:"link-chainlink",AVAX:"avax-avalanche",
-DOT:"dot-polkadot",LTC:"ltc-litecoin",BCH:"bch-bitcoin-cash",
-XLM:"xlm-stellar",SHIB:"shib-shiba-inu",UNI:"uni-uniswap",
-NEAR:"near-near-protocol",SUI:"sui-sui"
-};
-
-const money = new Intl.NumberFormat("en-US", {
-    style:"currency",currency:"USD",maximumFractionDigits:2
-});
-
-let currentUser=null,assets=[],prices={},editingAssetId=null;
-let allocationChart=null,historyChart=null;
-const priceCache={},priceRequests={};
-const CACHE_DURATION=60000;
-
-function formatPrice(value){
-    return new Intl.NumberFormat("en-US",{
-        style:"currency",currency:"USD",maximumFractionDigits:8
-    }).format(value);
-}
+function formatPrice(value){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:8}).format(value)}
 
 async function checkLogin(){
-    const {data,error}=await supabaseClient.auth.getUser();
-    if(error||!data.user){
-        window.location.href="login.html";
-        return false;
-    }
-    currentUser=data.user;
-    return true;
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error||!data.user){location.href="login.html";return false}
+ currentUser=data.user;return true;
 }
 
 async function fetchPrice(symbol,forceRefresh=false){
-    symbol=symbol.toUpperCase();
-    const coinId=COINS[symbol];
-    if(!coinId)return null;
-
-    const cached=priceCache[symbol];
-    if(!forceRefresh&&cached&&Date.now()-cached.time<CACHE_DURATION)return cached.data;
-    if(priceRequests[symbol])return priceRequests[symbol];
-
-    priceRequests[symbol]=(async()=>{
-        const controller=new AbortController();
-        const timeout=setTimeout(()=>controller.abort(),12000);
-        try{
-            const response=await fetch(`${API}/tickers/${coinId}`,{signal:controller.signal});
-            if(!response.ok)throw new Error("HTTP "+response.status);
-            const data=await response.json();
-            const quote=data.quotes?.USD;
-            if(!quote||typeof quote.price!=="number")throw new Error("Data harga tidak tersedia");
-            const result={price:quote.price,change:quote.percent_change_24h};
-            priceCache[symbol]={data:result,time:Date.now()};
-            return result;
-        }catch(error){
-            console.error("Price error:",symbol,error);
-            return null;
-        }finally{
-            clearTimeout(timeout);
-            delete priceRequests[symbol];
-        }
-    })();
-    return priceRequests[symbol];
+ symbol=symbol.toUpperCase();const coinId=COINS[symbol];if(!coinId)return null;
+ const cached=priceCache[symbol];
+ if(!forceRefresh&&cached&&Date.now()-cached.time<CACHE_DURATION)return cached.data;
+ if(priceRequests[symbol])return priceRequests[symbol];
+ priceRequests[symbol]=(async()=>{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(`${API}/tickers/${coinId}`,{signal:controller.signal});
+   if(!response.ok)throw new Error("HTTP "+response.status);
+   const data=await response.json(),quote=data.quotes?.USD;
+   if(!quote||typeof quote.price!=="number")throw new Error("Data harga tidak tersedia");
+   const result={price:quote.price,change:quote.percent_change_24h};
+   priceCache[symbol]={data:result,time:Date.now()};return result;
+  }catch(error){console.error("Price error:",symbol,error);return null}
+  finally{clearTimeout(timeout);delete priceRequests[symbol]}
+ })();
+ return priceRequests[symbol];
 }
 
 async function loadAssets(forceRefresh=false){
-    const message=document.getElementById("assetMessage");
-    message.textContent="Memuat aset...";
-
-    const {data,error}=await supabaseClient.from("portfolio_assets")
-        .select("id,user_id,coin_name,symbol,quantity,buy_price,created_at")
-        .eq("user_id",currentUser.id)
-        .order("created_at",{ascending:false});
-
-    if(error){message.textContent="Gagal mengambil aset: "+error.message;return;}
-    assets=data||[];
-
-    const symbols=[...new Set(assets.map(asset=>asset.symbol.toUpperCase()))];
-    const results=await Promise.all(symbols.map(async symbol=>[symbol,await fetchPrice(symbol,forceRefresh)]));
-    prices=Object.fromEntries(results);
-    renderAssets();
-    message.textContent="";
+ const message=document.getElementById("assetMessage");message.textContent="Memuat aset...";
+ const {data,error}=await supabaseClient.from("portfolio_assets").select("id,user_id,coin_name,symbol,quantity,buy_price,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+ if(error){message.textContent="Gagal mengambil aset: "+error.message;return}
+ assets=data||[];
+ const symbols=[...new Set(assets.map(a=>a.symbol.toUpperCase()))];
+ const results=await Promise.all(symbols.map(async s=>[s,await fetchPrice(s,forceRefresh)]));
+ prices=Object.fromEntries(results);renderAssets();message.textContent="";
 }
 
 function savePortfolioSnapshot(totalValue){
-    if(!currentUser||!Number.isFinite(totalValue))return [];
-    const key=`cryptova_history_${currentUser.id}`;
-    let history=[];
-    try{
-        history=JSON.parse(localStorage.getItem(key)||"[]");
-        if(!Array.isArray(history))history=[];
-    }catch{history=[];}
-
-    const today=new Date().toISOString().slice(0,10);
-    const existing=history.findIndex(item=>item.date===today);
-    const point={date:today,value:totalValue};
-    if(existing>=0)history[existing]=point;
-    else history.push(point);
-
-    history=history.slice(-30);
-    localStorage.setItem(key,JSON.stringify(history));
-    return history;
+ if(!currentUser||!Number.isFinite(totalValue))return [];
+ const key=`cryptova_history_${currentUser.id}`;let history=[];
+ try{history=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(history))history=[]}catch{history=[]}
+ const today=new Date().toISOString().slice(0,10),index=history.findIndex(x=>x.date===today),point={date:today,value:totalValue};
+ if(index>=0)history[index]=point;else history.push(point);
+ history=history.slice(-30);localStorage.setItem(key,JSON.stringify(history));return history;
 }
 
 function renderPortfolioCharts(){
-    const labels=[],values=[];
-    assets.forEach(asset=>{
-        const symbol=asset.symbol.toUpperCase();
-        const quantity=Number(asset.quantity);
-        const currentPrice=prices[symbol]?.price;
-        const value=currentPrice!=null?quantity*currentPrice:quantity*Number(asset.buy_price);
-        if(value>0){labels.push(`${asset.coin_name} (${symbol})`);values.push(value);}
-    });
-
-    if(allocationChart)allocationChart.destroy();
-    allocationChart=new Chart(document.getElementById("allocationChart"),{
-        type:"doughnut",
-        data:{labels,datasets:[{data:values,borderWidth:1}]},
-        options:{responsive:true,plugins:{
-            legend:{position:"bottom",labels:{color:"#e2e8f0"}},
-            tooltip:{callbacks:{label:context=>`${context.label}: ${money.format(context.raw)}`}}
-        }}
-    });
-
-    const totalValue=values.reduce((sum,value)=>sum+value,0);
-    const history=savePortfolioSnapshot(totalValue);
-    if(historyChart)historyChart.destroy();
-
-    historyChart=new Chart(document.getElementById("historyChart"),{
-        type:"line",
-        data:{labels:history.map(item=>item.date),datasets:[{
-            label:"Nilai portofolio (USD)",data:history.map(item=>item.value),tension:.3,fill:false
-        }]},
-        options:{responsive:true,plugins:{legend:{labels:{color:"#e2e8f0"}}},
-            scales:{
-                x:{ticks:{color:"#94a3b8"},grid:{color:"#263b5e"}},
-                y:{ticks:{color:"#94a3b8",callback:value=>"$"+Number(value).toLocaleString("en-US")},grid:{color:"#263b5e"}}
-            }
-        }
-    });
+ const labels=[],values=[];
+ assets.forEach(a=>{
+  const q=Number(a.quantity),p=prices[a.symbol.toUpperCase()]?.price;
+  const value=p!=null?q*p:q*Number(a.buy_price);
+  if(value>0){labels.push(`${a.coin_name} (${a.symbol})`);values.push(value)}
+ });
+ if(allocationChart)allocationChart.destroy();
+ allocationChart=new Chart(document.getElementById("allocationChart"),{type:"doughnut",data:{labels,datasets:[{data:values,borderWidth:1}]},options:{responsive:true,plugins:{legend:{position:"bottom",labels:{color:"#e2e8f0"}},tooltip:{callbacks:{label:c=>`${c.label}: ${money.format(c.raw)}`}}}}});
+ const total=values.reduce((s,v)=>s+v,0),history=savePortfolioSnapshot(total);
+ if(historyChart)historyChart.destroy();
+ historyChart=new Chart(document.getElementById("historyChart"),{type:"line",data:{labels:history.map(x=>x.date),datasets:[{label:"Nilai portofolio (USD)",data:history.map(x=>x.value),tension:.3,fill:false}]},options:{responsive:true,plugins:{legend:{labels:{color:"#e2e8f0"}}},scales:{x:{ticks:{color:"#94a3b8"},grid:{color:"#263b5e"}},y:{ticks:{color:"#94a3b8",callback:v=>"$"+Number(v).toLocaleString("en-US")},grid:{color:"#263b5e"}}}}});
 }
 
 function renderAssets(){
-    const list=document.getElementById("assetList");
-    list.replaceChildren();
-    let capital=0,market=0,marketDataComplete=true;
-    document.getElementById("assetCount").textContent=assets.length;
-
-    if(assets.length===0){
-        const row=document.createElement("tr"),cell=document.createElement("td");
-        cell.colSpan=7;
-        cell.textContent="Belum ada aset. Klik Add Asset untuk menambahkan.";
-        row.appendChild(cell);list.appendChild(row);
-    }
-
-    assets.forEach(asset=>{
-        const quantity=Number(asset.quantity),buyPrice=Number(asset.buy_price);
-        const priceData=prices[asset.symbol.toUpperCase()];
-        const cost=quantity*buyPrice;
-        capital+=cost;
-        const marketAmount=priceData?quantity*priceData.price:null;
-        if(marketAmount!==null)market+=marketAmount;
-        else marketDataComplete=false;
-
-        const row=document.createElement("tr");
-        const values=[
-            `${asset.coin_name} (${asset.symbol})`,
-            quantity.toLocaleString("en-US"),money.format(buyPrice),
-            priceData?formatPrice(priceData.price):"Tidak tersedia",
-            priceData?.change!=null?`${priceData.change.toFixed(2)}%`:"-",
-            marketAmount!==null?money.format(marketAmount):"-"
-        ];
-
-        values.forEach((value,index)=>{
-            const cell=document.createElement("td");
-            cell.textContent=value;
-            if(index===4&&priceData?.change!=null)cell.className=priceData.change>=0?"positive":"negative";
-            row.appendChild(cell);
-        });
-
-        const actionCell=document.createElement("td");
-        const editButton=document.createElement("button");
-        editButton.textContent="Edit";editButton.className="edit-btn";
-        editButton.addEventListener("click",()=>editAsset(asset));
-
-        const deleteButton=document.createElement("button");
-        deleteButton.textContent="Delete";deleteButton.className="delete-btn";
-        deleteButton.addEventListener("click",()=>deleteAsset(asset.id));
-        actionCell.append(editButton,deleteButton);
-        row.appendChild(actionCell);
-        list.appendChild(row);
-    });
-
-    document.getElementById("totalCapital").textContent=money.format(capital);
-    document.getElementById("marketValue").textContent=marketDataComplete?money.format(market):money.format(market)+" *";
-    document.getElementById("lastUpdated").textContent=
-        "Pembaruan terakhir: "+new Date().toLocaleString("id-ID")+
-        (marketDataComplete?"":" | * Sebagian harga belum tersedia.");
-    renderPortfolioCharts();
+ const list=document.getElementById("assetList");list.replaceChildren();
+ let capital=0,market=0,complete=true;
+ document.getElementById("assetCount").textContent=assets.length;
+ if(!assets.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=7;c.textContent="Belum ada aset. Klik Add Asset untuk menambahkan.";r.appendChild(c);list.appendChild(r)}
+ assets.forEach(a=>{
+  const q=Number(a.quantity),buy=Number(a.buy_price),p=prices[a.symbol.toUpperCase()],cost=q*buy;capital+=cost;
+  const amount=p?q*p:null;if(amount!==null)market+=amount;else complete=false;
+  const row=document.createElement("tr"),values=[`${a.coin_name} (${a.symbol})`,q.toLocaleString("en-US"),money.format(buy),p?formatPrice(p.price):"Tidak tersedia",p?.change!=null?`${p.change.toFixed(2)}%`:"-",amount!==null?money.format(amount):"-"];
+  values.forEach((v,i)=>{const c=document.createElement("td");c.textContent=v;if(i===4&&p?.change!=null)c.className=p.change>=0?"positive":"negative";row.appendChild(c)});
+  const action=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");
+  edit.textContent="Edit";edit.className="edit-btn";edit.onclick=()=>editAsset(a);
+  del.textContent="Delete";del.className="delete-btn";del.onclick=()=>deleteAsset(a.id);
+  action.append(edit,del);row.appendChild(action);list.appendChild(row);
+ });
+ document.getElementById("totalCapital").textContent=money.format(capital);
+ document.getElementById("marketValue").textContent=complete?money.format(market):money.format(market)+" *";
+ document.getElementById("lastUpdated").textContent="Pembaruan terakhir: "+new Date().toLocaleString("id-ID")+(complete?"":" | * Sebagian harga belum tersedia.");
+ renderPortfolioCharts();
 }
 
-async function loadMarketWatch(forceRefresh=false){
-    const list=document.getElementById("marketList");
-    const status=document.getElementById("marketStatus");
-    const button=document.getElementById("refreshMarketBtn");
-    status.textContent="Mengambil data pasar...";
-    button.disabled=true;
-
-    const symbols=["BTC","ETH","SOL","BNB","XRP","ADA"];
-    try{
-        const results=await Promise.all(symbols.map(async symbol=>[symbol,await fetchPrice(symbol,forceRefresh)]));
-        list.replaceChildren();
-        let available=0;
-
-        results.forEach(([symbol,data])=>{
-            const row=document.createElement("tr");
-            const name=document.createElement("td");name.textContent=symbol;
-            const price=document.createElement("td");price.textContent=data?formatPrice(data.price):"Tidak tersedia";
-            const change=document.createElement("td");
-            change.textContent=data?.change!=null?`${data.change.toFixed(2)}%`:"-";
-            if(data)available++;
-            if(data?.change!=null)change.className=data.change>=0?"positive":"negative";
-            row.append(name,price,change);list.appendChild(row);
-        });
-        status.textContent=available===symbols.length
-            ?"Data pasar berhasil diperbarui • "+new Date().toLocaleTimeString("id-ID")
-            :`${available} dari ${symbols.length} aset berhasil dimuat. Coba Refresh Market kembali.`;
-    }catch(error){
-        console.error(error);status.textContent="Data pasar tidak tersedia saat ini.";
-    }finally{
-        button.disabled=false;button.textContent="↻ Refresh Market";
-    }
+async function loadMarketWatch(force=false){
+ const list=document.getElementById("marketList"),status=document.getElementById("marketStatus"),button=document.getElementById("refreshMarketBtn");
+ status.textContent="Mengambil data pasar...";button.disabled=true;
+ const symbols=["BTC","ETH","SOL","BNB","XRP","ADA"];
+ try{
+  const results=await Promise.all(symbols.map(async s=>[s,await fetchPrice(s,force)]));list.replaceChildren();let count=0;
+  results.forEach(([s,d])=>{const r=document.createElement("tr"),n=document.createElement("td"),p=document.createElement("td"),c=document.createElement("td");n.textContent=s;p.textContent=d?formatPrice(d.price):"Tidak tersedia";c.textContent=d?.change!=null?`${d.change.toFixed(2)}%`:"-";if(d)count++;if(d?.change!=null)c.className=d.change>=0?"positive":"negative";r.append(n,p,c);list.appendChild(r)});
+  status.textContent=count===symbols.length?"Data pasar berhasil diperbarui • "+new Date().toLocaleTimeString("id-ID"):`${count} dari ${symbols.length} aset berhasil dimuat. Coba Refresh Market kembali.`;
+ }catch(e){console.error(e);status.textContent="Data pasar tidak tersedia saat ini."}
+ finally{button.disabled=false;button.textContent="↻ Refresh Market"}
 }
 
 async function loadTransactions(){
-    const list=document.getElementById("transactionList");
-    const message=document.getElementById("transactionMessage");
-
-    const {data,error}=await supabaseClient.from("portfolio_transactions")
-        .select("*").eq("user_id",currentUser.id)
-        .order("created_at",{ascending:false}).limit(50);
-
-    if(error){
-        list.replaceChildren();
-        const row=document.createElement("tr"),cell=document.createElement("td");
-        cell.colSpan=6;cell.textContent="Gagal memuat transaksi: "+error.message;
-        row.appendChild(cell);list.appendChild(row);
-        message.textContent="Periksa tabel dan kebijakan RLS Supabase.";
-        return;
-    }
-
-    const transactions=data||[];
-    document.getElementById("transactionCount").textContent=transactions.length+" transaksi";
-    list.replaceChildren();
-
-    if(transactions.length===0){
-        const row=document.createElement("tr"),cell=document.createElement("td");
-        cell.colSpan=6;cell.textContent="Belum ada riwayat transaksi.";
-        row.appendChild(cell);list.appendChild(row);return;
-    }
-
-    transactions.forEach(item=>{
-        const row=document.createElement("tr");
-        const values=[
-            new Date(item.created_at).toLocaleString("id-ID"),
-            `${item.coin_name} (${item.symbol})`,item.transaction_type,
-            Number(item.quantity).toLocaleString("en-US"),
-            formatPrice(Number(item.price)),money.format(Number(item.total))
-        ];
-        values.forEach((value,index)=>{
-            const cell=document.createElement("td");cell.textContent=value;
-            if(index===2)cell.className=item.transaction_type==="BUY"?"transaction-buy":"transaction-sell";
-            row.appendChild(cell);
-        });
-        list.appendChild(row);
-    });
-    message.textContent="";
+ const list=document.getElementById("transactionList"),message=document.getElementById("transactionMessage");
+ const {data,error}=await supabaseClient.from("portfolio_transactions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+ if(error){list.replaceChildren();const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Gagal memuat transaksi: "+error.message;r.appendChild(c);list.appendChild(r);message.textContent="Periksa tabel dan kebijakan RLS Supabase.";return}
+ const rows=data||[];document.getElementById("transactionCount").textContent=rows.length+" transaksi";list.replaceChildren();
+ if(!rows.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=6;c.textContent="Belum ada riwayat transaksi.";r.appendChild(c);list.appendChild(r);return}
+ rows.forEach(a=>{const r=document.createElement("tr"),values=[new Date(a.created_at).toLocaleString("id-ID"),`${a.coin_name} (${a.symbol})`,a.transaction_type,Number(a.quantity).toLocaleString("en-US"),formatPrice(Number(a.price)),money.format(Number(a.total))];values.forEach((v,i)=>{const c=document.createElement("td");c.textContent=v;if(i===2)c.className=a.transaction_type==="BUY"?"transaction-buy":"transaction-sell";r.appendChild(c)});list.appendChild(r)});
+ message.textContent="";
 }
 
-document.getElementById("transactionForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const button=document.getElementById("saveTransactionBtn");
-    const message=document.getElementById("transactionMessage");
-
-    const transaction={
-        user_id:currentUser.id,
-        transaction_type:document.getElementById("transactionType").value,
-        coin_name:document.getElementById("transactionCoin").value.trim(),
-        symbol:document.getElementById("transactionSymbol").value.trim().toUpperCase(),
-        quantity:Number(document.getElementById("transactionQuantity").value),
-        price:Number(document.getElementById("transactionPrice").value)
-    };
-
-    if(!transaction.coin_name||!transaction.symbol||
-       !Number.isFinite(transaction.quantity)||!Number.isFinite(transaction.price)||
-       transaction.quantity<=0||transaction.price<0){
-        message.textContent="Periksa kembali data transaksi.";return;
-    }
-
-    button.disabled=true;message.textContent="Menyimpan transaksi...";
-    try{
-        const {error}=await supabaseClient.from("portfolio_transactions").insert([transaction]);
-        if(error)throw error;
-        document.getElementById("transactionForm").reset();
-        message.textContent="Transaksi berhasil disimpan!";
-        await loadTransactions();
-    }catch(error){
-        message.textContent="Gagal menyimpan: "+error.message;
-    }finally{button.disabled=false;}
+document.getElementById("transactionForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=document.getElementById("saveTransactionBtn"),message=document.getElementById("transactionMessage");
+ const t={user_id:currentUser.id,transaction_type:document.getElementById("transactionType").value,coin_name:document.getElementById("transactionCoin").value.trim(),symbol:document.getElementById("transactionSymbol").value.trim().toUpperCase(),quantity:Number(document.getElementById("transactionQuantity").value),price:Number(document.getElementById("transactionPrice").value)};
+ if(!t.coin_name||!t.symbol||!Number.isFinite(t.quantity)||!Number.isFinite(t.price)||t.quantity<=0||t.price<0){message.textContent="Periksa kembali data transaksi.";return}
+ button.disabled=true;message.textContent="Menyimpan transaksi...";
+ try{const {error}=await supabaseClient.from("portfolio_transactions").insert([t]);if(error)throw error;document.getElementById("transactionForm").reset();message.textContent="Transaksi berhasil disimpan!";await loadTransactions()}
+ catch(e){message.textContent="Gagal menyimpan: "+e.message}
+ finally{button.disabled=false}
 });
 
-function editAsset(asset){
-    editingAssetId=asset.id;
-    document.getElementById("formTitle").textContent="Edit Asset";
-    document.getElementById("coinName").value=asset.coin_name||"";
-    document.getElementById("symbol").value=asset.symbol||"";
-    document.getElementById("quantity").value=asset.quantity;
-    document.getElementById("buyPrice").value=asset.buy_price;
-    document.getElementById("saveBtn").textContent="Update Asset";
-    document.getElementById("formMessage").textContent="";
-    document.getElementById("assetForm").style.display="block";
-    document.getElementById("assetForm").scrollIntoView({behavior:"smooth"});
+function editAsset(a){
+ editingAssetId=a.id;document.getElementById("formTitle").textContent="Edit Asset";
+ document.getElementById("coinName").value=a.coin_name||"";document.getElementById("symbol").value=a.symbol||"";
+ document.getElementById("quantity").value=a.quantity;document.getElementById("buyPrice").value=a.buy_price;
+ document.getElementById("saveBtn").textContent="Update Asset";document.getElementById("formMessage").textContent="";
+ document.getElementById("assetForm").style.display="block";document.getElementById("assetForm").scrollIntoView({behavior:"smooth"});
 }
-
-function resetAssetFormMode(){
-    editingAssetId=null;
-    document.getElementById("formTitle").textContent="Add New Asset";
-    document.getElementById("saveBtn").textContent="Save Asset";
-    document.getElementById("addAssetForm").reset();
-}
+function resetAssetFormMode(){editingAssetId=null;document.getElementById("formTitle").textContent="Add New Asset";document.getElementById("saveBtn").textContent="Save Asset";document.getElementById("addAssetForm").reset()}
 
 async function deleteAsset(id){
-    if(!confirm("Yakin ingin menghapus aset ini?"))return;
-    const {error}=await supabaseClient.from("portfolio_assets")
-        .delete().eq("id",id).eq("user_id",currentUser.id);
-    if(error){alert("Gagal menghapus: "+error.message);return;}
-    await loadAssets();
+ if(!confirm("Yakin ingin menghapus aset ini?"))return;
+ const {error}=await supabaseClient.from("portfolio_assets").delete().eq("id",id).eq("user_id",currentUser.id);
+ if(error){alert("Gagal menghapus: "+error.message);return}await loadAssets();
 }
 
-document.getElementById("showFormBtn").addEventListener("click",()=>{
-    resetAssetFormMode();
-    document.getElementById("assetForm").style.display="block";
+document.getElementById("showFormBtn").onclick=()=>{resetAssetFormMode();document.getElementById("assetForm").style.display="block"};
+document.getElementById("cancelBtn").onclick=()=>{document.getElementById("assetForm").style.display="none";resetAssetFormMode();document.getElementById("formMessage").textContent=""};
+document.getElementById("exploreBtn").onclick=()=>document.getElementById("marketSection").scrollIntoView({behavior:"smooth"});
+
+document.getElementById("addAssetForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=document.getElementById("coinName").value.trim(),symbol=document.getElementById("symbol").value.trim().toUpperCase(),quantity=Number(document.getElementById("quantity").value),buyPrice=Number(document.getElementById("buyPrice").value),message=document.getElementById("formMessage"),button=document.getElementById("saveBtn");
+ if(!name||!symbol||!Number.isFinite(quantity)||!Number.isFinite(buyPrice)||quantity<=0||buyPrice<=0){message.textContent="Isi semua data dengan benar.";return}
+ button.disabled=true;message.textContent=editingAssetId?"Memperbarui aset...":"Menyimpan aset...";
+ try{
+  let result;
+  if(editingAssetId)result=await supabaseClient.from("portfolio_assets").update({coin_name:name,symbol,quantity,buy_price:buyPrice}).eq("id",editingAssetId).eq("user_id",currentUser.id);
+  else result=await supabaseClient.from("portfolio_assets").insert([{user_id:currentUser.id,coin_name:name,symbol,quantity,buy_price:buyPrice}]);
+  if(result.error)throw result.error;
+  const editing=Boolean(editingAssetId);resetAssetFormMode();message.textContent=editing?"Aset berhasil diperbarui!":"Aset berhasil disimpan!";
+  await loadAssets();setTimeout(()=>{document.getElementById("assetForm").style.display="none";message.textContent=""},1200);
+ }catch(e){message.textContent="Gagal menyimpan: "+e.message}
+ finally{button.disabled=false}
 });
 
-document.getElementById("cancelBtn").addEventListener("click",()=>{
-    document.getElementById("assetForm").style.display="none";
-    resetAssetFormMode();
-    document.getElementById("formMessage").textContent="";
-});
+document.getElementById("refreshMarketBtn").onclick=async()=>{
+ const button=document.getElementById("refreshMarketBtn");button.disabled=true;button.textContent="Mengambil data...";
+ Object.keys(priceCache).forEach(s=>delete priceCache[s]);
+ try{await Promise.all([loadAssets(true),loadMarketWatch(true)])}
+ finally{button.disabled=false;button.textContent="↻ Refresh Market"}
+};
 
-document.getElementById("exploreBtn").addEventListener("click",()=>{
-    document.getElementById("marketSection").scrollIntoView({behavior:"smooth"});
-});
-
-document.getElementById("addAssetForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    const coinName=document.getElementById("coinName").value.trim();
-    const symbol=document.getElementById("symbol").value.trim().toUpperCase();
-    const quantity=Number(document.getElementById("quantity").value);
-    const buyPrice=Number(document.getElementById("buyPrice").value);
-    const message=document.getElementById("formMessage");
-    const saveButton=document.getElementById("saveBtn");
-
-    if(!coinName||!symbol||!Number.isFinite(quantity)||!Number.isFinite(buyPrice)||quantity<=0||buyPrice<=0){
-        message.textContent="Isi semua data dengan benar.";return;
-    }
-
-    saveButton.disabled=true;
-    message.textContent=editingAssetId?"Memperbarui aset...":"Menyimpan aset...";
-
-    try{
-        let result;
-        if(editingAssetId){
-            result=await supabaseClient.from("portfolio_assets")
-                .update({coin_name:coinName,symbol,quantity,buy_price:buyPrice})
-                .eq("id",editingAssetId).eq("user_id",currentUser.id);
-        }else{
-            result=await supabaseClient.from("portfolio_assets").insert([{
-                user_id:currentUser.id,coin_name:coinName,symbol,quantity,buy_price:buyPrice
-            }]);
-        }
-
-        if(result.error)throw result.error;
-        const wasEditing=Boolean(editingAssetId);
-        resetAssetFormMode();
-        message.textContent=wasEditing?"Aset berhasil diperbarui!":"Aset berhasil disimpan!";
-        await loadAssets();
-        setTimeout(()=>{
-            document.getElementById("assetForm").style.display="none";
-            message.textContent="";
-        },1200);
-    }catch(error){
-        message.textContent="Gagal menyimpan: "+error.message;
-    }finally{saveButton.disabled=false;}
-});
-
-document.getElementById("refreshMarketBtn").addEventListener("click",async()=>{
-    const button=document.getElementById("refreshMarketBtn");
-    button.disabled=true;button.textContent="Mengambil data...";
-    Object.keys(priceCache).forEach(symbol=>delete priceCache[symbol]);
-    try{
-        await Promise.all([loadAssets(true),loadMarketWatch(true)]);
-    }finally{
-        button.disabled=false;button.textContent="↻ Refresh Market";
-    }
-});
-
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
-    const {error}=await supabaseClient.auth.signOut();
-    if(error){alert("Logout gagal: "+error.message);return;}
-    window.location.href="login.html";
-});
+document.getElementById("logoutBtn").onclick=async()=>{
+ const {error}=await supabaseClient.auth.signOut();if(error){alert("Logout gagal: "+error.message);return}location.href="login.html";
+};
 
 async function startDashboard(){
-    try{
-        const loggedIn=await checkLogin();
-        if(!loggedIn)return;
-        await Promise.all([loadAssets(),loadMarketWatch(),loadTransactions()]);
-    }catch(error){
-        console.error("Dashboard error:",error);
-        document.getElementById("marketStatus").textContent="Terjadi kesalahan saat memuat dashboard.";
-    }
+ try{const loggedIn=await checkLogin();if(!loggedIn)return;await Promise.all([loadAssets(),loadMarketWatch(),loadTransactions()])}
+ catch(e){console.error("Dashboard error:",e);document.getElementById("marketStatus").textContent="Terjadi kesalahan saat memuat dashboard."}
 }
-
 startDashboard();
 </script>
-
 </body>
 </html>
