@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - CRYPTOVA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#f1f5f9;
+ font-family:Arial,sans-serif;padding:25px;
+}
+.container{max-width:650px;margin:35px auto}
+.header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:27px}
+.logo{color:#36d6c5;font-weight:bold;font-size:22px}
+.card{
+ background:#111a2b;border:1px solid #26344c;
+ border-radius:16px;padding:25px;margin-top:20px;
+}
+label{display:block;margin:18px 0 8px;color:#aab8cc}
+input,select{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #34445e;background:#0b1424;
+ color:white;font-size:15px;outline:none;
+}
+button{
+ width:100%;padding:15px;border:0;border-radius:9px;
+ background:#26c6b7;color:#06131a;font-weight:bold;
+ font-size:15px;margin-top:23px;cursor:pointer;
+}
+.back{color:#36d6c5;text-decoration:none}
+.email{color:#9aabc2;word-break:break-all}
+#status{margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="header">
+  <div class="logo">CRYPTOVA</div>
+  <a class="back" href="dashboard.html">← Dashboard</a>
+ </div>
+
+ <h1>My Profile</h1>
+ <p class="email" id="email">Memuat akun...</p>
+
+ <div class="card">
+  <form id="profileForm">
+   <label>Full Name</label>
+   <input id="full_name" type="text" placeholder="Nama lengkap">
+
+   <label>Crypto Experience</label>
+   <select id="experience">
+    <option value="">Pilih pengalaman</option>
+    <option value="Beginner">Beginner</option>
+    <option value="Intermediate">Intermediate</option>
+    <option value="Advanced">Advanced</option>
+   </select>
+
+   <label>Main Purpose</label>
+   <select id="purpose">
+    <option value="">Pilih tujuan</option>
+    <option value="Portfolio Tracking">Portfolio Tracking</option>
+    <option value="Learning">Learning</option>
+    <option value="Research">Research</option>
+    <option value="Other">Other</option>
+   </select>
+
+   <label>Favorite Asset</label>
+   <input id="favorite_asset" type="text"
+   placeholder="Contoh: Bitcoin">
+
+   <label>Preferred Currency</label>
+   <select id="currency">
+    <option value="USD">USD</option>
+    <option value="IDR">IDR</option>
+    <option value="EUR">EUR</option>
+   </select>
+
+   <button type="submit" id="saveBtn">SAVE PROFILE</button>
+   <div id="status"></div>
+  </form>
+ </div>
+</div>
+
+<script>
+const statusText = document.getElementById("status");
+let currentUser = null;
+let profileExists = false;
+
+async function initProfile(){
+ try{
+  const {data,error} = await supabaseClient.auth.getUser();
+  if(error || !data.user){
+   window.location.href="login.html";
+   return;
+  }
+
+  currentUser = data.user;
+  document.getElementById("email").textContent =
+   currentUser.email || "";
+
+  const {data:profile,error:profileError} =
+   await supabaseClient
+   .from("user_profiles")
+   .select("user_id,full_name,experience,purpose,favorite_asset,currency")
+   .eq("user_id",currentUser.id)
+   .maybeSingle();
+
+  if(profileError) throw profileError;
+
+  if(profile){
+   profileExists = true;
+   document.getElementById("full_name").value =
+    profile.full_name || "";
+   document.getElementById("experience").value =
+    profile.experience || "";
+   document.getElementById("purpose").value =
+    profile.purpose || "";
+   document.getElementById("favorite_asset").value =
+    profile.favorite_asset || "";
+   document.getElementById("currency").value =
+    profile.currency || "USD";
+  }
+
+ }catch(error){
+  statusText.textContent="Error: "+error.message;
+  statusText.style.color="#ff7777";
+ }
+}
+
+document.getElementById("profileForm")
+.addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ if(!currentUser) return;
+
+ const button=document.getElementById("saveBtn");
+ button.disabled=true;
+ button.textContent="SAVING...";
+
+ const profileData={
+  user_id:currentUser.id,
+  full_name:document.getElementById("full_name").value.trim(),
+  experience:document.getElementById("experience").value,
+  purpose:document.getElementById("purpose").value,
+  favorite_asset:document.getElementById("favorite_asset").value.trim(),
+  currency:document.getElementById("currency").value
+ };
+
+ try{
+  let result;
+
+  if(profileExists){
+   result=await supabaseClient
+    .from("user_profiles")
+    .update(profileData)
+    .eq("user_id",currentUser.id);
+  }else{
+   result=await supabaseClient
+    .from("user_profiles")
+    .insert([profileData]);
+  }
+
+  if(result.error) throw result.error;
+
+  profileExists=true;
+  statusText.textContent="Profile berhasil disimpan!";
+  statusText.style.color="#36d6a0";
+
+ }catch(error){
+  statusText.textContent="Gagal: "+error.message;
+  statusText.style.color="#ff7777";
+ }finally{
+  button.disabled=false;
+  button.textContent="SAVE PROFILE";
+ }
+});
+
+initProfile();
+</script>
+</body>
+</html>
