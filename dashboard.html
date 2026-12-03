@@ -274,6 +274,90 @@ footer {
         padding: 16px;
     }
 }
+/* ===== CRYPTOVA PREMIUM ENHANCEMENTS ===== */
+
+/* Smooth transitions */
+.card,
+.section,
+.chart-card,
+button,
+input {
+    transition: all 0.25s ease;
+}
+
+/* Dashboard cards */
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 35px rgba(56,189,248,0.10);
+}
+
+/* Section appearance */
+.section {
+    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+}
+
+/* Hero enhancement */
+.hero {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    background-color: #101b30;
+}
+
+/* Table hover */
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(56,189,248,0.06);
+}
+
+/* Inputs */
+input {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 12px rgba(56,189,248,0.12);
+}
+
+/* Buttons */
+button {
+    transition: transform 0.2s, filter 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* Chart cards */
+.chart-card {
+    transition: border-color 0.25s ease;
+}
+
+.chart-card:hover {
+    border-color: #38bdf8;
+}
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    button {
+        padding: 11px 14px;
+    }
+
+    .section-top {
+        align-items: flex-start;
+    }
+}
 </style>
 </head>
 
