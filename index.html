@@ -1,555 +1,572 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080d18">
-
-    <title>CRYPTOVA - Smart Crypto Portfolio</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #080d18;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
-
-        :root {
-            --green: #00e6a0;
-            --blue: #38bdf8;
-            --muted: #9ba9bd;
-            --panel: #111d30;
-            --border: #26364d;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1180px;
-            margin: auto;
-        }
-
-        /* NAVBAR */
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(8,13,24,.92);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            min-height: 75px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .logo {
-            color: var(--green);
-            font-size: 27px;
-            font-weight: 900;
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 28px;
-        }
-
-        .nav-links a {
-            color: #cbd5e1;
-            text-decoration: none;
-            font-size: 14px;
-            transition: .2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--green);
-        }
-
-        .nav-button {
-            padding: 12px 21px;
-            background: var(--green);
-            color: #06131a !important;
-            border-radius: 8px;
-            font-weight: bold;
-        }
-
-        /* HERO */
-
-        .hero {
-            min-height: 620px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 80% 40%,
-                rgba(0,230,160,.13), transparent 32%),
-                radial-gradient(circle at 15% 10%,
-                rgba(56,189,248,.10), transparent 35%);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            align-items: center;
-            gap: 35px;
-            padding: 80px 0;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            color: var(--green);
-            border: 1px solid rgba(0,230,160,.3);
-            background: rgba(0,230,160,.08);
-            border-radius: 30px;
-            padding: 9px 15px;
-            font-size: 12px;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
-        }
-
-        .hero h1 {
-            font-size: clamp(42px,6vw,68px);
-            line-height: 1.1;
-            margin-bottom: 24px;
-        }
-
-        .hero h1 span {
-            color: var(--green);
-        }
-
-        .hero p {
-            color: var(--muted);
-            font-size: 17px;
-            line-height: 1.8;
-            max-width: 570px;
-            margin-bottom: 32px;
-        }
-
-        .primary-btn {
-            display: inline-block;
-            padding: 16px 29px;
-            border-radius: 10px;
-            background: linear-gradient(135deg,#00e6a0,#00bd83);
-            color: #06131a;
-            font-weight: bold;
-            text-decoration: none;
-            transition: .3s;
-        }
-
-        .primary-btn:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0,230,160,.2);
-        }
-
-        .secondary-btn {
-            display: inline-block;
-            margin-left: 12px;
-            color: white;
-            text-decoration: none;
-            padding: 15px 20px;
-        }
-
-        /* CRYPTO ILLUSTRATION */
-
-        .visual {
-            min-height: 390px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .orb {
-            width: 270px;
-            height: 270px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 125px;
-            background:
-                radial-gradient(circle at 35% 30%,
-                #ffe9a3,#f7931a 55%,#8a3e0b);
-            box-shadow:
-                0 0 60px rgba(247,147,26,.2),
-                inset -15px -18px 35px rgba(0,0,0,.3);
-            animation: float 5s ease-in-out infinite;
-        }
-
-        .coin {
-            position: absolute;
-            padding: 16px 20px;
-            background: rgba(17,29,48,.94);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            font-size: 14px;
-            box-shadow: 0 15px 35px rgba(0,0,0,.3);
-        }
-
-        .coin strong {
-            display: block;
-            margin-top: 5px;
-            color: var(--green);
-        }
-
-        .coin-one {
-            top: 45px;
-            right: 0;
-        }
-
-        .coin-two {
-            bottom: 45px;
-            left: 0;
-        }
-
-        @keyframes float {
-            0%,100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        /* MARKET */
-
-        .section {
-            padding: 85px 0;
-        }
-
-        .section-heading {
-            text-align: center;
-            margin-bottom: 42px;
-        }
-
-        .section-heading h2 {
-            font-size: 34px;
-            margin-bottom: 14px;
-        }
-
-        .section-heading h2 span {
-            color: var(--green);
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        .market-grid {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 20px;
-        }
-
-        .market-card {
-            padding: 25px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            transition: .3s;
-        }
-
-        .market-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--green);
-        }
-
-        .market-top {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            margin-bottom: 25px;
-        }
-
-        .coin-icon {
-            width: 46px;
-            height: 46px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            font-size: 24px;
-            background: #26364d;
-        }
-
-        .market-card h3 {
-            font-size: 17px;
-        }
-
-        .market-card small {
-            color: var(--muted);
-        }
-
-        .market-card h2 {
-            font-size: 24px;
-            margin-bottom: 9px;
-        }
-
-        .market-card p {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
-        .demo-note {
-            text-align: center;
-            color: var(--muted);
-            font-size: 12px;
-            margin-top: 20px;
-        }
-
-        /* FEATURES */
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 20px;
-        }
-
-        .feature-card {
-            padding: 30px;
-            background: linear-gradient(145deg,#14243a,#0e192b);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            transition: .3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--green);
-        }
-
-        .feature-icon {
-            font-size: 35px;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            color: var(--green);
-            margin-bottom: 13px;
-        }
-
-        .feature-card p {
-            color: var(--muted);
-            line-height: 1.8;
-            font-size: 14px;
-        }
-
-        /* HOW IT WORKS */
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 20px;
-        }
-
-        .step {
-            padding: 25px;
-            border-left: 2px solid var(--green);
-            background: rgba(17,29,48,.7);
-            border-radius: 0 12px 12px 0;
-        }
-
-        .step-number {
-            color: var(--green);
-            font-size: 30px;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        .step p {
-            color: var(--muted);
-            line-height: 1.7;
-            margin-top: 10px;
-        }
-
-        /* QUESTIONNAIRE */
-
-        .questionnaire {
-            max-width: 760px;
-            margin: auto;
-            padding: 35px;
-            background: linear-gradient(145deg,#14243a,#0d192b);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-        }
-
-        .questionnaire label {
-            display: block;
-            margin: 22px 0 10px;
-            font-weight: bold;
-            color: #e2e8f0;
-        }
-
-        .questionnaire input,
-        .questionnaire select {
-            width: 100%;
-            padding: 14px;
-            border-radius: 9px;
-            border: 1px solid #344761;
-            background: #080f20;
-            color: white;
-            font-size: 15px;
-        }
-
-        .questionnaire input:focus,
-        .questionnaire select:focus {
-            outline: 1px solid var(--green);
-        }
-
-        .questionnaire button {
-            width: 100%;
-            padding: 15px;
-            margin-top: 25px;
-            border: none;
-            border-radius: 9px;
-            background: var(--green);
-            color: #06131a;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        #formMessage {
-            color: var(--green);
-            margin-top: 15px;
-            text-align: center;
-            line-height: 1.6;
-        }
-
-        /* FAQ */
-
-        .faq-list {
-            max-width: 800px;
-            margin: auto;
-        }
-
-        details {
-            padding: 20px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 13px;
-        }
-
-        summary {
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        details p {
-            color: var(--muted);
-            line-height: 1.7;
-            margin-top: 15px;
-        }
-
-        /* FOOTER */
-
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 35px 0;
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        footer strong {
-            color: var(--green);
-        }
-
-        @media(max-width:800px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero p {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .visual {
-                min-height: 330px;
-            }
-
-            .orb {
-                width: 220px;
-                height: 220px;
-                font-size: 100px;
-            }
-
-            .market-grid,
-            .features,
-            .steps {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a:not(.nav-button) {
-                display: none;
-            }
-        }
-
-        @media(max-width:480px) {
-            .hero {
-                min-height: auto;
-            }
-
-            .hero-grid {
-                padding: 65px 0 35px;
-            }
-
-            .hero h1 {
-                font-size: 43px;
-            }
-
-            .hero p {
-                font-size: 15px;
-            }
-
-            .secondary-btn {
-                display: block;
-                margin: 12px 0 0;
-            }
-
-            .section {
-                padding: 60px 0;
-            }
-
-            .section-heading h2 {
-                font-size: 27px;
-            }
-
-            .questionnaire {
-                padding: 22px;
-            }
-
-            .coin-one {
-                right: -5px;
-            }
-
-            .coin-two {
-                left: -5px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>CRYPTOVA - Premium Crypto Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #00e6a0;
+    --blue: #38bdf8;
+    --muted: #9ba9bd;
+    --panel: #111d30;
+    --border: #26364d;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: auto;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,24,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-button {
+    padding: 12px 21px;
+    background: var(--green);
+    color: #06131a !important;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%,
+        rgba(0,230,160,.18),transparent 32%),
+        radial-gradient(circle at 15% 10%,
+        rgba(56,189,248,.12),transparent 35%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 35px;
+    padding: 80px 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--green);
+    border: 1px solid rgba(0,230,160,.3);
+    background: rgba(0,230,160,.08);
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,68px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 570px;
+    margin-bottom: 32px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 16px 29px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#00e6a0,#00bd83);
+    color: #06131a;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,230,160,.2);
+}
+
+.secondary-btn {
+    display: inline-block;
+    margin-left: 12px;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+}
+
+/* CRYPTO VISUAL */
+
+.visual {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orb {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 125px;
+    background: radial-gradient(circle at 35% 30%,
+        #ffe9a3,#f7931a 55%,#8a3e0b);
+    box-shadow:
+        0 0 60px rgba(247,147,26,.25),
+        inset -15px -18px 35px rgba(0,0,0,.3);
+    animation: float 5s ease-in-out infinite;
+}
+
+.coin {
+    position: absolute;
+    padding: 16px 20px;
+    background: rgba(17,29,48,.96);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.coin strong {
+    display: block;
+    margin-top: 5px;
+    color: var(--green);
+}
+
+.coin-one {
+    top: 45px;
+    right: 0;
+}
+
+.coin-two {
+    bottom: 45px;
+    left: 0;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* MARKET */
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.market-card {
+    padding: 25px;
+    background: linear-gradient(145deg,#172640,#101b30);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.market-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+}
+
+.market-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.coin-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 24px;
+    background: #26364d;
+}
+
+.market-card h3 {
+    font-size: 17px;
+}
+
+.market-card small {
+    color: var(--muted);
+}
+
+.market-card h2 {
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.market-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.market-change {
+    font-weight: bold;
+}
+
+.demo-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px;
+    background: linear-gradient(145deg,#14243a,#0e192b);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: var(--green);
+    margin-bottom: 13px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.step {
+    padding: 25px;
+    border-left: 2px solid var(--green);
+    background: rgba(17,29,48,.8);
+    border-radius: 0 12px 12px 0;
+}
+
+.step-number {
+    color: var(--green);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.step p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+/* QUESTIONNAIRE */
+
+.questionnaire {
+    max-width: 760px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(145deg,#14243a,#0d192b);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.questionnaire label {
+    display: block;
+    margin: 22px 0 10px;
+    font-weight: bold;
+    color: #e2e8f0;
+}
+
+.questionnaire input,
+.questionnaire select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #344761;
+    background: #080f20;
+    color: white;
+    font-size: 15px;
+}
+
+.questionnaire input:focus,
+.questionnaire select:focus {
+    outline: 1px solid var(--green);
+    border-color: var(--green);
+}
+
+.questionnaire button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: #06131a;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.questionnaire button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    color: var(--green);
+    margin-top: 15px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* FAQ */
+
+.faq-list {
+    max-width: 800px;
+    margin: auto;
+}
+
+details {
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 13px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+details p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer strong {
+    color: var(--green);
+}
+
+@media(max-width:800px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .visual {
+        min-height: 330px;
+    }
+
+    .orb {
+        width: 220px;
+        height: 220px;
+        font-size: 100px;
+    }
+
+    .market-grid,
+    .features,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a:not(.nav-button) {
+        display: none;
+    }
+}
+
+@media(max-width:480px) {
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-grid {
+        padding: 65px 0 35px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .secondary-btn {
+        display: block;
+        margin: 12px 0 0;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .questionnaire {
+        padding: 22px;
+    }
+
+    .coin-one {
+        right: -5px;
+    }
+
+    .coin-two {
+        left: -5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -620,8 +637,8 @@
     <div class="container">
 
         <div class="section-heading">
-            <h2>Explore <span>Crypto Assets</span></h2>
-            <p>Kenali beberapa aset digital populer.</p>
+            <h2>Live <span>Crypto Market</span></h2>
+            <p>Pantau informasi harga beberapa aset digital populer.</p>
         </div>
 
         <div class="market-grid">
@@ -634,8 +651,8 @@
                         <small>BTC</small>
                     </div>
                 </div>
-                <h2>Bitcoin</h2>
-                <p>Digital asset overview</p>
+                <h2 id="btc-price">Memuat harga...</h2>
+                <p id="btc-change" class="market-change">Mengambil data pasar</p>
             </div>
 
             <div class="market-card">
@@ -646,8 +663,8 @@
                         <small>ETH</small>
                     </div>
                 </div>
-                <h2>Ethereum</h2>
-                <p>Blockchain ecosystem overview</p>
+                <h2 id="eth-price">Memuat harga...</h2>
+                <p id="eth-change" class="market-change">Mengambil data pasar</p>
             </div>
 
             <div class="market-card">
@@ -658,14 +675,18 @@
                         <small>SOL</small>
                     </div>
                 </div>
-                <h2>Solana</h2>
-                <p>Digital asset overview</p>
+                <h2 id="sol-price">Memuat harga...</h2>
+                <p id="sol-change" class="market-change">Mengambil data pasar</p>
             </div>
 
         </div>
 
+        <p class="demo-note" id="market-status">
+            Menghubungkan ke data pasar...
+        </p>
+
         <p class="demo-note">
-            Informasi ini merupakan pengenalan aset, bukan harga pasar real-time.
+            Data harga dalam USD. Informasi ini bukan rekomendasi investasi.
         </p>
 
     </div>
@@ -799,40 +820,50 @@
                 required
             >
 
-            <label for="experience">2. Seberapa jauh kamu mengenal cryptocurrency?</label>
+            <label for="experience">
+                2. Seberapa jauh kamu mengenal cryptocurrency?
+            </label>
             <select id="experience" required>
                 <option value="">Pilih pengalaman</option>
-                <option>Pemula</option>
-                <option>Menengah</option>
-                <option>Berpengalaman</option>
+                <option value="Pemula">Pemula</option>
+                <option value="Menengah">Menengah</option>
+                <option value="Berpengalaman">Berpengalaman</option>
             </select>
 
-            <label for="purpose">3. Apa tujuan kamu menggunakan CRYPTOVA?</label>
+            <label for="purpose">
+                3. Apa tujuan kamu menggunakan CRYPTOVA?
+            </label>
             <select id="purpose" required>
                 <option value="">Pilih tujuan</option>
-                <option>Memantau portfolio</option>
-                <option>Belajar cryptocurrency</option>
-                <option>Memahami perkembangan pasar</option>
-                <option>Mengelola catatan aset digital</option>
+                <option value="Memantau portfolio">Memantau portfolio</option>
+                <option value="Belajar cryptocurrency">Belajar cryptocurrency</option>
+                <option value="Memahami perkembangan pasar">Memahami perkembangan pasar</option>
+                <option value="Mengelola catatan aset digital">Mengelola catatan aset digital</option>
             </select>
 
-            <label for="favorite">4. Aset digital apa yang menarik perhatianmu?</label>
+            <label for="favorite">
+                4. Aset digital apa yang menarik perhatianmu?
+            </label>
             <select id="favorite" required>
                 <option value="">Pilih aset</option>
-                <option>Bitcoin (BTC)</option>
-                <option>Ethereum (ETH)</option>
-                <option>Solana (SOL)</option>
-                <option>Lainnya</option>
+                <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+                <option value="Ethereum (ETH)">Ethereum (ETH)</option>
+                <option value="Solana (SOL)">Solana (SOL)</option>
+                <option value="Lainnya">Lainnya</option>
             </select>
 
-            <label for="currency">5. Mata uang tampilan pilihanmu?</label>
+            <label for="currency">
+                5. Mata uang tampilan pilihanmu?
+            </label>
             <select id="currency" required>
                 <option value="">Pilih mata uang</option>
                 <option value="IDR">Rupiah (IDR)</option>
                 <option value="USD">US Dollar (USD)</option>
             </select>
 
-            <button type="submit">Submit My Answers →</button>
+            <button type="submit" id="submitProfile">
+                Submit My Answers →
+            </button>
 
             <p id="formMessage" role="status"></p>
 
@@ -864,9 +895,9 @@
             <details>
                 <summary>Apakah CRYPTOVA merupakan aplikasi trading?</summary>
                 <p>
-                    Tidak. CRYPTOVA versi ini berfokus pada
-                    pemantauan dan pengelolaan informasi portfolio,
-                    bukan melakukan transaksi cryptocurrency.
+                    Tidak. CRYPTOVA berfokus pada pemantauan dan
+                    pengelolaan informasi portfolio, bukan melakukan
+                    transaksi cryptocurrency.
                 </p>
             </details>
 
@@ -886,6 +917,15 @@
                 </p>
             </details>
 
+            <details>
+                <summary>Apakah harga market selalu sama?</summary>
+                <p>
+                    Tidak. Harga aset digital dapat berubah.
+                    Data market pada halaman ini diperbarui secara
+                    berkala dan dapat mengalami keterlambatan.
+                </p>
+            </details>
+
         </div>
     </div>
 </section>
@@ -902,32 +942,225 @@
     </div>
 </footer>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
 <script>
-    const userForm = document.getElementById("userForm");
+<script>
+/* =================================
+   LIVE CRYPTO MARKET
+================================= */
 
-    userForm.addEventListener("submit", function(event) {
-        event.preventDefault();
+const coins = [
+    {
+        id: "btc-bitcoin",
+        price: "btc-price",
+        change: "btc-change"
+    },
+    {
+        id: "eth-ethereum",
+        price: "eth-price",
+        change: "eth-change"
+    },
+    {
+        id: "sol-solana",
+        price: "sol-price",
+        change: "sol-change"
+    }
+];
 
-        const profile = {
-            name: document.getElementById("userName").value.trim(),
-            experience: document.getElementById("experience").value,
-            purpose: document.getElementById("purpose").value,
-            favorite: document.getElementById("favorite").value,
-            currency: document.getElementById("currency").value
-        };
+async function loadMarket() {
+    const status = document.getElementById("market-status");
 
-        localStorage.setItem(
-            "cryptova_user_profile",
-            JSON.stringify(profile)
+    try {
+        await Promise.all(coins.map(async coin => {
+            const response = await fetch(
+                `https://api.coinpaprika.com/v1/tickers/${coin.id}?quotes=USD`
+            );
+
+            if (!response.ok) {
+                throw new Error("Market API unavailable");
+            }
+
+            const data = await response.json();
+            const price = data.quotes.USD.price;
+            const change = data.quotes.USD.percent_change_24h;
+
+            document.getElementById(coin.price).textContent =
+                new Intl.NumberFormat("en-US", {
+                    style: "currency",
+                    currency: "USD",
+                    maximumFractionDigits: price < 1 ? 6 : 2
+                }).format(price);
+
+            const changeElement =
+                document.getElementById(coin.change);
+
+            changeElement.textContent =
+                `${change >= 0 ? "+" : ""}${change.toFixed(2)}% dalam 24 jam`;
+
+            changeElement.style.color =
+                change >= 0 ? "#4ade80" : "#f87171";
+        }));
+
+        status.textContent =
+            "Data CoinPaprika • Diperbarui setiap 60 detik";
+
+    } catch (error) {
+        console.error("Market error:", error);
+
+        status.textContent =
+            "Data pasar sementara tidak tersedia.";
+    }
+}
+
+loadMarket();
+setInterval(loadMarket, 60000);
+
+
+/* =================================
+   USER PROFILE - SUPABASE
+================================= */
+
+const userForm = document.getElementById("userForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitProfile");
+
+function showMessage(message, color) {
+    formMessage.textContent = message;
+    formMessage.style.color = color;
+}
+
+function getProfileFormData() {
+    return {
+        full_name: document.getElementById("userName").value.trim(),
+        experience: document.getElementById("experience").value,
+        purpose: document.getElementById("purpose").value,
+        favorite_asset: document.getElementById("favorite").value,
+        currency: document.getElementById("currency").value
+    };
+}
+
+userForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const profile = getProfileFormData();
+
+    if (!userForm.checkValidity()) {
+        userForm.reportValidity();
+        return;
+    }
+
+    if (typeof supabaseClient === "undefined") {
+        showMessage(
+            "Supabase belum terhubung. Periksa supabase.js.",
+            "#f87171"
+        );
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Menyimpan profil...";
+
+    try {
+        // Gunakan getSession agar sesi kosong
+        // tidak dianggap sebagai error autentikasi.
+        const { data, error } =
+            await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        const session = data.session;
+
+        // Jika pengguna belum login,
+        // simpan jawaban sementara di browser.
+        if (!session) {
+            localStorage.setItem(
+                "cryptova_profile_draft",
+                JSON.stringify(profile)
+            );
+
+            showMessage(
+                "Jawaban tersimpan sementara. Silakan login untuk menyimpan profil ke akun kamu.",
+                "#fbbf24"
+            );
+
+            return;
+        }
+
+        // Simpan profil ke Supabase.
+        const { error: saveError } = await supabaseClient
+            .from("user_profiles")
+            .upsert({
+                user_id: session.user.id,
+                ...profile,
+                updated_at: new Date().toISOString()
+            }, {
+                onConflict: "user_id"
+            });
+
+        if (saveError) throw saveError;
+
+        localStorage.removeItem("cryptova_profile_draft");
+
+        showMessage(
+            "Profil berhasil disimpan ke akun CRYPTOVA!",
+            "#00e6a0"
         );
 
-        document.getElementById("formMessage").textContent =
-            "Terima kasih, " + profile.name +
-            "! Jawaban kamu berhasil disimpan di browser ini.";
-
         userForm.reset();
-    });
+
+    } catch (error) {
+        console.error("Profile error:", error);
+
+        showMessage(
+            "Gagal menyimpan profil: " + error.message,
+            "#f87171"
+        );
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit My Answers →";
+    }
+});
+
+
+/* =================================
+   RESTORE SAVED DRAFT
+================================= */
+
+const savedDraft = localStorage.getItem(
+    "cryptova_profile_draft"
+);
+
+if (savedDraft) {
+    try {
+        const profile = JSON.parse(savedDraft);
+
+        document.getElementById("userName").value =
+            profile.full_name || "";
+
+        document.getElementById("experience").value =
+            profile.experience || "";
+
+        document.getElementById("purpose").value =
+            profile.purpose || "";
+
+        document.getElementById("favorite").value =
+            profile.favorite_asset || "";
+
+        document.getElementById("currency").value =
+            profile.currency || "";
+
+    } catch (error) {
+        console.error("Draft error:", error);
+    }
+}
+</script>
 </script>
 
 </body>
 </html>
+```
