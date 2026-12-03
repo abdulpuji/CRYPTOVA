@@ -10,353 +10,60 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #080f20;
-    color: #f8fafc;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    height: 75px;
-    padding: 0 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #101b30;
-    border-bottom: 1px solid #263b5e;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: #38bdf8;
-    letter-spacing: 1px;
-}
-
-button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(90deg,#0284c7,#2563eb);
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    filter: brightness(1.15);
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.logout {
-    background: #dc2626;
-}
-
-main {
-    max-width: 1250px;
-    margin: 30px auto;
-    padding: 0 18px;
-}
-
-.hero {
-    min-height: 280px;
-    padding: 35px;
-    display: flex;
-    align-items: center;
-    border-radius: 18px;
-    overflow: hidden;
-    border: 1px solid #244b80;
-    background:
-      linear-gradient(90deg,rgba(5,15,35,.96),rgba(5,15,35,.2)),
-      url("assets/crypto-banner.png") center/cover no-repeat;
-}
-
-.hero-content {
-    max-width: 520px;
-}
-
-.hero h1 {
-    font-size: clamp(28px,4vw,42px);
-    margin: 0 0 12px;
-}
-
-.hero h1 span {
-    color: #38bdf8;
-}
-
-.hero p {
-    line-height: 1.7;
-    color: #dbeafe;
-}
-
-.subtitle {
-    color: #94a3b8;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-    gap: 17px;
-    margin: 25px 0;
-}
-
-.card, .section {
-    background: linear-gradient(145deg,#172640,#101b31);
-    border: 1px solid #293e60;
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.15);
-}
-
-.card p {
-    color: #94a3b8;
-}
-
-.card h2 {
-    font-size: 27px;
-    margin: 10px 0;
-}
-
-.section {
-    margin-top: 25px;
-}
-
-.section h2 {
-    color: #e0f2fe;
-}
-
-.section-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-th, td {
-    padding: 15px 12px;
-    text-align: left;
-    border-bottom: 1px solid #334155;
-    font-size: 14px;
-}
-
-th {
-    background: #1c2d49;
-    color: #7dd3fc;
-}
-
-.positive {
-    color: #4ade80;
-}
-
-.negative {
-    color: #f87171;
-}
-
-.muted {
-    color: #94a3b8;
-    font-size: 13px;
-}
-
-.edit-btn {
-    background: #0f766e;
-    padding: 8px 12px;
-    margin-right: 6px;
-}
-
-.delete-btn {
-    background: #dc2626;
-    padding: 8px 12px;
-}
-
-#assetForm {
-    display: none;
-    margin: 20px 0;
-    padding: 20px;
-    border-radius: 12px;
-    background: #0b172c;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    margin: 8px 0 15px;
-    border-radius: 8px;
-    border: 1px solid #334e75;
-    background: #080f20;
-    color: white;
-}
-
-input:focus {
-    outline: 1px solid #38bdf8;
-}
-
-label {
-    font-size: 13px;
-    color: #cbd5e1;
-}
-
-.message {
-    color: #fbbf24;
-    font-size: 13px;
-}
-
-.chart-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
-    gap: 18px;
-}
-
-.chart-card {
-    min-width: 0;
-    padding: 16px;
-    border-radius: 12px;
-    background: #0b172c;
-    border: 1px solid #293e60;
-}
-
-.chart-card canvas {
-    width: 100% !important;
-    max-height: 300px;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #64748b;
-    font-size: 13px;
-}
-
-@media(max-width:600px) {
-    header {
-        padding: 0 17px;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    main {
-        margin-top: 18px;
-    }
-
-    .hero {
-        min-height: 250px;
-        padding: 22px;
-        background-position: 60% center;
-    }
-
-    .hero-content {
-        max-width: 85%;
-    }
-
-    .section, .card {
-        padding: 16px;
-    }
-}
-/* ===== CRYPTOVA PREMIUM ENHANCEMENTS ===== */
-
-/* Smooth transitions */
-.card,
-.section,
-.chart-card,
-button,
-input {
-    transition: all 0.25s ease;
-}
-
-/* Dashboard cards */
-.card:hover {
-    transform: translateY(-4px);
-    border-color: #38bdf8;
-    box-shadow: 0 12px 35px rgba(56,189,248,0.10);
-}
-
-/* Section appearance */
-.section {
-    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
-}
-
-/* Hero enhancement */
-.hero {
-    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
-    background-color: #101b30;
-}
-
-/* Table hover */
-tbody tr {
-    transition: background 0.2s ease;
-}
-
-tbody tr:hover {
-    background: rgba(56,189,248,0.06);
-}
-
-/* Inputs */
-input {
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-input:focus {
-    border-color: #38bdf8;
-    box-shadow: 0 0 12px rgba(56,189,248,0.12);
-}
-
-/* Buttons */
-button {
-    transition: transform 0.2s, filter 0.2s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-}
-
-/* Chart cards */
-.chart-card {
-    transition: border-color 0.25s ease;
-}
-
-.chart-card:hover {
-    border-color: #38bdf8;
-}
-
-/* Mobile improvements */
-@media (max-width: 600px) {
-    .hero h1 {
-        font-size: 29px;
-    }
-
-    .hero p {
-        font-size: 14px;
-    }
-
-    button {
-        padding: 11px 14px;
-    }
-
-    .section-top {
-        align-items: flex-start;
-    }
+*{box-sizing:border-box}
+body{margin:0;background:#080f20;color:#f8fafc;font-family:Arial,sans-serif}
+header{height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101b30;border-bottom:1px solid #263b5e}
+.logo{font-size:25px;font-weight:bold;color:#38bdf8;letter-spacing:1px}
+button{padding:12px 18px;border:0;border-radius:8px;background:linear-gradient(90deg,#0284c7,#2563eb);color:white;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.15);transform:translateY(-2px)}
+button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.logout,.delete-btn{background:#dc2626}
+main{max-width:1250px;margin:30px auto;padding:0 18px}
+.hero{min-height:280px;padding:35px;display:flex;align-items:center;border-radius:18px;overflow:hidden;border:1px solid #244b80;background:linear-gradient(90deg,rgba(5,15,35,.96),rgba(5,15,35,.2)),url("assets/crypto-banner.png") center/cover no-repeat;box-shadow:0 15px 40px #0004}
+.hero-content{max-width:520px}
+.hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.hero h1 span{color:#38bdf8}
+.hero p{line-height:1.7;color:#dbeafe}
+.subtitle{color:#94a3b8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin:25px 0}
+.card,.section{background:linear-gradient(145deg,#172640,#101b31);border:1px solid #293e60;border-radius:14px;padding:22px;box-shadow:0 10px 30px #0003;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#38bdf8}
+.card p{color:#94a3b8}
+.card h2{font-size:27px;margin:10px 0}
+.section{margin-top:25px}
+.section h2{color:#e0f2fe}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:15px 12px;text-align:left;border-bottom:1px solid #334155;font-size:14px}
+th{background:#1c2d49;color:#7dd3fc}
+tbody tr:hover{background:#38bdf80f}
+.positive{color:#4ade80}
+.negative{color:#f87171}
+.muted{color:#94a3b8;font-size:13px}
+.edit-btn{background:#0f766e;padding:8px 12px;margin-right:6px}
+.delete-btn{padding:8px 12px}
+#assetForm{display:none;margin:20px 0;padding:20px;border-radius:12px;background:#0b172c}
+input{width:100%;padding:13px;margin:8px 0 15px;border-radius:8px;border:1px solid #334e75;background:#080f20;color:white}
+input:focus{outline:1px solid #38bdf8;box-shadow:0 0 12px #38bdf81f}
+label{font-size:13px;color:#cbd5e1}
+.message{color:#fbbf24;font-size:13px}
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.chart-card{min-width:0;padding:16px;border-radius:12px;background:#0b172c;border:1px solid #293e60;transition:.25s}
+.chart-card:hover{border-color:#38bdf8}
+.chart-card canvas{width:100%!important;max-height:300px}
+footer{text-align:center;padding:30px;color:#64748b;font-size:13px}
+@media(max-width:600px){
+header{padding:0 17px}
+.logo{font-size:21px}
+main{margin-top:18px}
+.hero{min-height:250px;padding:22px;background-position:60% center}
+.hero-content{max-width:85%}
+.hero h1{font-size:29px}
+.hero p{font-size:14px}
+.section,.card{padding:16px}
+button{padding:11px 14px}
+.section-top{align-items:flex-start}
 }
 </style>
 </head>
@@ -369,190 +76,138 @@ button:hover {
 </header>
 
 <main>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span>CRYPTOVA</span></h1>
+        <p>Your Crypto Portfolio, Smarter & Simpler. Pantau aset, harga pasar, dan perkembangan portfolio kamu dalam satu dashboard.</p>
+        <button id="exploreBtn">Explore Market →</button>
+    </div>
+</section>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to <span>CRYPTOVA</span></h1>
-            <p>
-                Your Crypto Portfolio, Smarter & Simpler.
-                Pantau aset, harga pasar, dan perkembangan
-                portfolio kamu dalam satu dashboard.
-            </p>
-            <button id="exploreBtn">Explore Market →</button>
+<h2>My Dashboard</h2>
+<p class="subtitle">Ringkasan portfolio crypto kamu.</p>
+
+<div class="cards">
+    <div class="card">
+        <p>Total Modal</p>
+        <h2 id="totalCapital">$0.00</h2>
+        <span class="muted">Berdasarkan harga beli</span>
+    </div>
+    <div class="card">
+        <p>Estimasi Nilai Pasar</p>
+        <h2 id="marketValue">$0.00</h2>
+        <span class="muted">Berdasarkan harga terkini</span>
+    </div>
+    <div class="card">
+        <p>Total Aset</p>
+        <h2 id="assetCount">0</h2>
+        <span class="muted">Jenis aset tersimpan</span>
+    </div>
+</div>
+
+<section class="section">
+    <div class="section-top">
+        <div>
+            <h2>My Portfolio</h2>
+            <p class="muted">Daftar aset yang tersimpan di akunmu.</p>
         </div>
-    </section>
-
-    <h2>My Dashboard</h2>
-    <p class="subtitle">Ringkasan portfolio crypto kamu.</p>
-
-    <div class="cards">
-        <div class="card">
-            <p>Total Modal</p>
-            <h2 id="totalCapital">$0.00</h2>
-            <span class="muted">Berdasarkan harga beli</span>
-        </div>
-
-        <div class="card">
-            <p>Estimasi Nilai Pasar</p>
-            <h2 id="marketValue">$0.00</h2>
-            <span class="muted">Berdasarkan harga terkini</span>
-        </div>
-
-        <div class="card">
-            <p>Total Aset</p>
-            <h2 id="assetCount">0</h2>
-            <span class="muted">Jenis aset tersimpan</span>
-        </div>
+        <button id="showFormBtn">+ Add Asset</button>
     </div>
 
-    <section class="section">
-        <div class="section-top">
-            <div>
-                <h2>My Portfolio</h2>
-                <p class="muted">Daftar aset yang tersimpan di akunmu.</p>
-            </div>
-            <button id="showFormBtn">+ Add Asset</button>
+    <div id="assetForm">
+        <h3 id="formTitle">Add New Asset</h3>
+        <form id="addAssetForm">
+            <label>Coin Name</label>
+            <input id="coinName" placeholder="Bitcoin" required>
+            <label>Symbol</label>
+            <input id="symbol" placeholder="BTC" required>
+            <label>Quantity</label>
+            <input id="quantity" type="number" min="0.00000001" step="any" required>
+            <label>Buy Price (USD)</label>
+            <input id="buyPrice" type="number" min="0.00000001" step="any" required>
+            <button type="submit" id="saveBtn">Save Asset</button>
+            <button type="button" id="cancelBtn" style="background:#475569">Cancel</button>
+        </form>
+        <p id="formMessage" class="message"></p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Coin</th><th>Quantity</th><th>Buy Price</th>
+                    <th>Market Price</th><th>24h</th>
+                    <th>Market Value</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="assetList">
+                <tr><td colspan="7">Memuat aset...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p id="assetMessage" class="message"></p>
+    <p id="lastUpdated" class="muted"></p>
+</section>
+
+<section class="section" id="chartsSection">
+    <h2>Portfolio Analytics</h2>
+    <p class="muted">Ringkasan distribusi aset dan riwayat nilai portofolio.</p>
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Distribusi Aset</h3>
+            <canvas id="allocationChart"></canvas>
         </div>
-
-        <div id="assetForm">
-            <h3 id="formTitle">Add New Asset</h3>
-
-            <form id="addAssetForm">
-                <label>Coin Name</label>
-                <input id="coinName" placeholder="Bitcoin" required>
-
-                <label>Symbol</label>
-                <input id="symbol" placeholder="BTC" required>
-
-                <label>Quantity</label>
-                <input id="quantity" type="number"
-                    min="0.00000001" step="any" required>
-
-                <label>Buy Price (USD)</label>
-                <input id="buyPrice" type="number"
-                    min="0.00000001" step="any" required>
-
-                <button type="submit" id="saveBtn">Save Asset</button>
-                <button type="button" id="cancelBtn"
-                    style="background:#475569">Cancel</button>
-            </form>
-
-            <p id="formMessage" class="message"></p>
+        <div class="chart-card">
+            <h3>Perkembangan Portofolio</h3>
+            <canvas id="historyChart"></canvas>
+            <p class="muted">Riwayat tersimpan di browser/perangkat ini.</p>
         </div>
+    </div>
+</section>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Coin</th>
-                        <th>Quantity</th>
-                        <th>Buy Price</th>
-                        <th>Market Price</th>
-                        <th>24h</th>
-                        <th>Market Value</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="assetList">
-                    <tr><td colspan="7">Memuat aset...</td></tr>
-                </tbody>
-            </table>
+<section class="section" id="marketSection">
+    <div class="section-top">
+        <div>
+            <h2>Market Watch</h2>
+            <p class="muted">Pantau harga pasar crypto dalam USD.</p>
         </div>
-
-        <p id="assetMessage" class="message"></p>
-        <p id="lastUpdated" class="muted"></p>
-    </section>
-
-    <section class="section" id="chartsSection">
-        <h2>Portfolio Analytics</h2>
-        <p class="muted">
-            Ringkasan distribusi aset dan riwayat nilai portofolio.
-        </p>
-
-        <div class="chart-grid">
-            <div class="chart-card">
-                <h3>Distribusi Aset</h3>
-                <canvas id="allocationChart"></canvas>
-            </div>
-
-            <div class="chart-card">
-                <h3>Perkembangan Portofolio</h3>
-                <canvas id="historyChart"></canvas>
-                <p class="muted">
-                    Riwayat tersimpan di browser/perangkat ini.
-                    Data mulai tercatat sejak fitur ini digunakan.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="marketSection">
-        <div class="section-top">
-            <div>
-                <h2>Market Watch</h2>
-                <p class="muted">Pantau harga pasar crypto dalam USD.</p>
-            </div>
-        </div>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Coin</th>
-                        <th>Price (USD)</th>
-                        <th>24h Change</th>
-                    </tr>
-                </thead>
-
-                <tbody id="marketList">
-                    <tr><td colspan="3">Memuat harga pasar...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
+        <button id="refreshMarketBtn">↻ Refresh Market</button>
+    </div>
+    <p id="marketStatus" class="muted">Menunggu data pasar...</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Coin</th><th>Price (USD)</th><th>24h Change</th></tr>
+            </thead>
+            <tbody id="marketList">
+                <tr><td colspan="3">Menunggu data pasar...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
 </main>
 
 <footer>
-    CRYPTOVA Portfolio Tracker
-    <br>
+    CRYPTOVA Portfolio Tracker<br>
     Market data provided by
-    <a href="https://coinpaprika.com/"
-       target="_blank" rel="noopener"
-       style="color:#38bdf8">CoinPaprika</a>
+    <a href="https://coinpaprika.com/" target="_blank" rel="noopener" style="color:#38bdf8">CoinPaprika</a>
 </footer>
 
 <script>
 const API = "https://api.coinpaprika.com/v1";
 
 const COINS = {
-    BTC: "btc-bitcoin",
-    ETH: "eth-ethereum",
-    USDT: "usdt-tether",
-    BNB: "bnb-binance-coin",
-    SOL: "sol-solana",
-    XRP: "xrp-xrp",
-    ADA: "ada-cardano",
-    DOGE: "doge-dogecoin",
-    TRX: "trx-tron",
-    TON: "ton-toncoin",
-    LINK: "link-chainlink",
-    AVAX: "avax-avalanche",
-    DOT: "dot-polkadot",
-    LTC: "ltc-litecoin",
-    BCH: "bch-bitcoin-cash",
-    XLM: "xlm-stellar",
-    SHIB: "shib-shiba-inu",
-    UNI: "uni-uniswap",
-    NEAR: "near-near-protocol",
-    SUI: "sui-sui"
+    BTC:"btc-bitcoin", ETH:"eth-ethereum", USDT:"usdt-tether",
+    BNB:"bnb-binance-coin", SOL:"sol-solana", XRP:"xrp-xrp",
+    ADA:"ada-cardano", DOGE:"doge-dogecoin", TRX:"trx-tron",
+    TON:"ton-toncoin", LINK:"link-chainlink", AVAX:"avax-avalanche",
+    DOT:"dot-polkadot", LTC:"ltc-litecoin", BCH:"bch-bitcoin-cash",
+    XLM:"xlm-stellar", SHIB:"shib-shiba-inu", UNI:"uni-uniswap",
+    NEAR:"near-near-protocol", SUI:"sui-sui"
 };
 
 const money = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 2
+    style:"currency", currency:"USD", maximumFractionDigits:2
 });
 
 let currentUser = null;
@@ -562,16 +217,18 @@ let editingAssetId = null;
 let allocationChart = null;
 let historyChart = null;
 
+const priceCache = {};
+const priceRequests = {};
+const CACHE_DURATION = 60 * 1000;
+
 function formatPrice(value) {
     return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 8
+        style:"currency", currency:"USD", maximumFractionDigits:8
     }).format(value);
 }
 
 async function checkLogin() {
-    const { data, error } = await supabaseClient.auth.getUser();
+    const {data,error} = await supabaseClient.auth.getUser();
 
     if (error || !data.user) {
         window.location.href = "login.html";
@@ -582,43 +239,75 @@ async function checkLogin() {
     return true;
 }
 
-async function fetchPrice(symbol) {
-    const coinId = COINS[symbol.toUpperCase()];
+/* Mengambil harga dengan cache dan batas waktu */
+async function fetchPrice(symbol, forceRefresh = false) {
+    symbol = symbol.toUpperCase();
+    const coinId = COINS[symbol];
 
     if (!coinId) return null;
 
-    try {
-        const response = await fetch(`${API}/tickers/${coinId}`);
+    const now = Date.now();
+    const cached = priceCache[symbol];
 
-        if (!response.ok) return null;
-
-        const data = await response.json();
-        const quote = data.quotes?.USD;
-
-        if (!quote || typeof quote.price !== "number") {
-            return null;
-        }
-
-        return {
-            price: quote.price,
-            change: quote.percent_change_24h
-        };
-
-    } catch (error) {
-        console.error("Price error:", symbol, error);
-        return null;
+    if (!forceRefresh && cached && now - cached.time < CACHE_DURATION) {
+        return cached.data;
     }
+
+    if (priceRequests[symbol]) {
+        return priceRequests[symbol];
+    }
+
+    priceRequests[symbol] = (async () => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(),12000);
+
+        try {
+            const response = await fetch(`${API}/tickers/${coinId}`, {
+                signal:controller.signal
+            });
+
+            if (!response.ok) throw new Error("HTTP " + response.status);
+
+            const data = await response.json();
+            const quote = data.quotes?.USD;
+
+            if (!quote || typeof quote.price !== "number") {
+                throw new Error("Data harga tidak tersedia");
+            }
+
+            const result = {
+                price:quote.price,
+                change:quote.percent_change_24h
+            };
+
+            priceCache[symbol] = {
+                data:result,
+                time:Date.now()
+            };
+
+            return result;
+
+        } catch (error) {
+            console.error("Price error:",symbol,error);
+            return null;
+        } finally {
+            clearTimeout(timeout);
+            delete priceRequests[symbol];
+        }
+    })();
+
+    return priceRequests[symbol];
 }
 
-async function loadAssets() {
+async function loadAssets(forceRefresh = false) {
     const message = document.getElementById("assetMessage");
     message.textContent = "Memuat aset...";
 
-    const { data, error } = await supabaseClient
+    const {data,error} = await supabaseClient
         .from("portfolio_assets")
         .select("id,user_id,coin_name,symbol,quantity,buy_price,created_at")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
+        .eq("user_id",currentUser.id)
+        .order("created_at",{ascending:false});
 
     if (error) {
         message.textContent = "Gagal mengambil aset: " + error.message;
@@ -633,13 +322,11 @@ async function loadAssets() {
 
     const results = await Promise.all(
         symbols.map(async symbol => [
-            symbol,
-            await fetchPrice(symbol)
+            symbol,await fetchPrice(symbol,forceRefresh)
         ])
     );
 
     prices = Object.fromEntries(results);
-
     renderAssets();
     message.textContent = "";
 }
@@ -652,32 +339,20 @@ function savePortfolioSnapshot(totalValue) {
 
     try {
         history = JSON.parse(localStorage.getItem(key) || "[]");
-
-        if (!Array.isArray(history)) {
-            history = [];
-        }
+        if (!Array.isArray(history)) history = [];
     } catch {
         history = [];
     }
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0,10);
     const existing = history.findIndex(item => item.date === today);
+    const point = {date:today,value:totalValue};
 
-    const point = {
-        date: today,
-        value: totalValue
-    };
-
-    if (existing >= 0) {
-        history[existing] = point;
-    } else {
-        history.push(point);
-    }
+    if (existing >= 0) history[existing] = point;
+    else history.push(point);
 
     history = history.slice(-30);
-
-    localStorage.setItem(key, JSON.stringify(history));
-
+    localStorage.setItem(key,JSON.stringify(history));
     return history;
 }
 
@@ -700,87 +375,54 @@ function renderPortfolioCharts() {
         }
     });
 
-    const allocationCanvas = document.getElementById("allocationChart");
+    if (allocationChart) allocationChart.destroy();
 
-    if (allocationChart) {
-        allocationChart.destroy();
-    }
-
-    allocationChart = new Chart(allocationCanvas, {
-        type: "doughnut",
-        data: {
-            labels: labels,
-            datasets: [{
-                data: values,
-                borderWidth: 1
-            }]
+    allocationChart = new Chart(document.getElementById("allocationChart"), {
+        type:"doughnut",
+        data:{
+            labels,
+            datasets:[{data:values,borderWidth:1}]
         },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    position: "bottom",
-                    labels: {
-                        color: "#e2e8f0"
-                    }
-                },
-                tooltip: {
-                    callbacks: {
-                        label: context =>
-                            `${context.label}: ${money.format(context.raw)}`
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{position:"bottom",labels:{color:"#e2e8f0"}},
+                tooltip:{
+                    callbacks:{
+                        label:context => `${context.label}: ${money.format(context.raw)}`
                     }
                 }
             }
         }
     });
 
-    const totalValue = values.reduce((sum, value) => sum + value, 0);
+    const totalValue = values.reduce((sum,value) => sum + value,0);
     const history = savePortfolioSnapshot(totalValue);
 
-    const historyCanvas = document.getElementById("historyChart");
+    if (historyChart) historyChart.destroy();
 
-    if (historyChart) {
-        historyChart.destroy();
-    }
-
-    historyChart = new Chart(historyCanvas, {
-        type: "line",
-        data: {
-            labels: history.map(item => item.date),
-            datasets: [{
-                label: "Nilai portofolio (USD)",
-                data: history.map(item => item.value),
-                tension: 0.3,
-                fill: false
+    historyChart = new Chart(document.getElementById("historyChart"), {
+        type:"line",
+        data:{
+            labels:history.map(item => item.date),
+            datasets:[{
+                label:"Nilai portofolio (USD)",
+                data:history.map(item => item.value),
+                tension:.3,
+                fill:false
             }]
         },
-        options: {
-            responsive: true,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: "#e2e8f0"
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: "#94a3b8"
+        options:{
+            responsive:true,
+            plugins:{legend:{labels:{color:"#e2e8f0"}}},
+            scales:{
+                x:{ticks:{color:"#94a3b8"},grid:{color:"#263b5e"}},
+                y:{
+                    ticks:{
+                        color:"#94a3b8",
+                        callback:value => "$" + Number(value).toLocaleString("en-US")
                     },
-                    grid: {
-                        color: "#263b5e"
-                    }
-                },
-                y: {
-                    ticks: {
-                        color: "#94a3b8",
-                        callback: value =>
-                            "$" + Number(value).toLocaleString("en-US")
-                    },
-                    grid: {
-                        color: "#263b5e"
-                    }
+                    grid:{color:"#263b5e"}
                 }
             }
         }
@@ -800,10 +442,8 @@ function renderAssets() {
     if (assets.length === 0) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
-
         cell.colSpan = 7;
         cell.textContent = "Belum ada aset. Klik Add Asset untuk menambahkan.";
-
         row.appendChild(cell);
         list.appendChild(row);
     }
@@ -812,70 +452,54 @@ function renderAssets() {
         const quantity = Number(asset.quantity);
         const buyPrice = Number(asset.buy_price);
         const priceData = prices[asset.symbol.toUpperCase()];
-
         const cost = quantity * buyPrice;
         capital += cost;
 
-        const marketAmount = priceData
-            ? quantity * priceData.price
-            : null;
+        const marketAmount = priceData ? quantity * priceData.price : null;
 
-        if (marketAmount !== null) {
-            market += marketAmount;
-        } else {
-            marketDataComplete = false;
-        }
+        if (marketAmount !== null) market += marketAmount;
+        else marketDataComplete = false;
 
         const row = document.createElement("tr");
-
         const values = [
             `${asset.coin_name} (${asset.symbol})`,
             quantity.toLocaleString("en-US"),
             money.format(buyPrice),
             priceData ? formatPrice(priceData.price) : "Tidak tersedia",
-            priceData?.change != null
-                ? `${priceData.change.toFixed(2)}%`
-                : "-",
+            priceData?.change != null ? `${priceData.change.toFixed(2)}%` : "-",
             marketAmount !== null ? money.format(marketAmount) : "-"
         ];
 
-        values.forEach((value, index) => {
+        values.forEach((value,index) => {
             const cell = document.createElement("td");
             cell.textContent = value;
 
             if (index === 4 && priceData?.change != null) {
-                cell.className =
-                    priceData.change >= 0 ? "positive" : "negative";
+                cell.className = priceData.change >= 0 ? "positive" : "negative";
             }
 
             row.appendChild(cell);
         });
 
         const actionCell = document.createElement("td");
-
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.className = "edit-btn";
-        editButton.addEventListener("click", () => editAsset(asset));
+        editButton.addEventListener("click",() => editAsset(asset));
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
-        deleteButton.addEventListener("click", () => deleteAsset(asset.id));
+        deleteButton.addEventListener("click",() => deleteAsset(asset.id));
 
-        actionCell.append(editButton, deleteButton);
+        actionCell.append(editButton,deleteButton);
         row.appendChild(actionCell);
-
         list.appendChild(row);
     });
 
-    document.getElementById("totalCapital").textContent =
-        money.format(capital);
-
+    document.getElementById("totalCapital").textContent = money.format(capital);
     document.getElementById("marketValue").textContent =
-        marketDataComplete
-            ? money.format(market)
-            : money.format(market) + " *";
+        marketDataComplete ? money.format(market) : money.format(market) + " *";
 
     document.getElementById("lastUpdated").textContent =
         "Pembaruan terakhir: " + new Date().toLocaleString("id-ID") +
@@ -884,48 +508,64 @@ function renderAssets() {
     renderPortfolioCharts();
 }
 
-async function loadMarketWatch() {
+async function loadMarketWatch(forceRefresh = false) {
     const list = document.getElementById("marketList");
-    list.replaceChildren();
+    const status = document.getElementById("marketStatus");
+    const button = document.getElementById("refreshMarketBtn");
 
-    const symbols = ["BTC", "ETH", "SOL", "BNB", "XRP", "ADA"];
+    status.textContent = "Mengambil data pasar...";
+    button.disabled = true;
 
-    const results = await Promise.all(
-        symbols.map(async symbol => [
-            symbol,
-            await fetchPrice(symbol)
-        ])
-    );
+    const symbols = ["BTC","ETH","SOL","BNB","XRP","ADA"];
 
-    results.forEach(([symbol, data]) => {
-        const row = document.createElement("tr");
+    try {
+        const results = await Promise.all(
+            symbols.map(async symbol => [
+                symbol,await fetchPrice(symbol,forceRefresh)
+            ])
+        );
 
-        const name = document.createElement("td");
-        name.textContent = symbol;
+        list.replaceChildren();
 
-        const price = document.createElement("td");
-        price.textContent = data
-            ? formatPrice(data.price)
-            : "Tidak tersedia";
+        let available = 0;
 
-        const change = document.createElement("td");
-        change.textContent = data?.change != null
-            ? `${data.change.toFixed(2)}%`
-            : "-";
+        results.forEach(([symbol,data]) => {
+            const row = document.createElement("tr");
+            const name = document.createElement("td");
+            name.textContent = symbol;
 
-        if (data?.change != null) {
-            change.className =
-                data.change >= 0 ? "positive" : "negative";
-        }
+            const price = document.createElement("td");
+            price.textContent = data ? formatPrice(data.price) : "Tidak tersedia";
 
-        row.append(name, price, change);
-        list.appendChild(row);
-    });
+            const change = document.createElement("td");
+            change.textContent = data?.change != null
+                ? `${data.change.toFixed(2)}%` : "-";
+
+            if (data) available++;
+
+            if (data?.change != null) {
+                change.className = data.change >= 0 ? "positive" : "negative";
+            }
+
+            row.append(name,price,change);
+            list.appendChild(row);
+        });
+
+        status.textContent = available === symbols.length
+            ? "Data pasar berhasil diperbarui • " + new Date().toLocaleTimeString("id-ID")
+            : `${available} dari ${symbols.length} aset berhasil dimuat. Coba Refresh Market kembali.`;
+
+    } catch (error) {
+        console.error(error);
+        status.textContent = "Data pasar tidak tersedia saat ini.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "↻ Refresh Market";
+    }
 }
 
 function editAsset(asset) {
     editingAssetId = asset.id;
-
     document.getElementById("formTitle").textContent = "Edit Asset";
     document.getElementById("coinName").value = asset.coin_name || "";
     document.getElementById("symbol").value = asset.symbol || "";
@@ -933,32 +573,25 @@ function editAsset(asset) {
     document.getElementById("buyPrice").value = asset.buy_price;
     document.getElementById("saveBtn").textContent = "Update Asset";
     document.getElementById("formMessage").textContent = "";
-
     document.getElementById("assetForm").style.display = "block";
-
-    document.getElementById("assetForm").scrollIntoView({
-        behavior: "smooth"
-    });
+    document.getElementById("assetForm").scrollIntoView({behavior:"smooth"});
 }
 
 function resetAssetFormMode() {
     editingAssetId = null;
-
     document.getElementById("formTitle").textContent = "Add New Asset";
     document.getElementById("saveBtn").textContent = "Save Asset";
     document.getElementById("addAssetForm").reset();
 }
 
 async function deleteAsset(id) {
-    if (!confirm("Yakin ingin menghapus aset ini?")) {
-        return;
-    }
+    if (!confirm("Yakin ingin menghapus aset ini?")) return;
 
-    const { error } = await supabaseClient
+    const {error} = await supabaseClient
         .from("portfolio_assets")
         .delete()
-        .eq("id", id)
-        .eq("user_id", currentUser.id);
+        .eq("id",id)
+        .eq("user_id",currentUser.id);
 
     if (error) {
         alert("Gagal menghapus: " + error.message);
@@ -968,24 +601,22 @@ async function deleteAsset(id) {
     await loadAssets();
 }
 
-document.getElementById("showFormBtn").addEventListener("click", () => {
+document.getElementById("showFormBtn").addEventListener("click",() => {
     resetAssetFormMode();
     document.getElementById("assetForm").style.display = "block";
 });
 
-document.getElementById("cancelBtn").addEventListener("click", () => {
+document.getElementById("cancelBtn").addEventListener("click",() => {
     document.getElementById("assetForm").style.display = "none";
     resetAssetFormMode();
     document.getElementById("formMessage").textContent = "";
 });
 
-document.getElementById("exploreBtn").addEventListener("click", () => {
-    document.getElementById("marketSection").scrollIntoView({
-        behavior: "smooth"
-    });
+document.getElementById("exploreBtn").addEventListener("click",() => {
+    document.getElementById("marketSection").scrollIntoView({behavior:"smooth"});
 });
 
-document.getElementById("addAssetForm").addEventListener("submit", async event => {
+document.getElementById("addAssetForm").addEventListener("submit",async event => {
     event.preventDefault();
 
     const coinName = document.getElementById("coinName").value.trim();
@@ -996,44 +627,30 @@ document.getElementById("addAssetForm").addEventListener("submit", async event =
     const message = document.getElementById("formMessage");
     const saveButton = document.getElementById("saveBtn");
 
-    if (!coinName || !symbol ||
-        !Number.isFinite(quantity) ||
-        !Number.isFinite(buyPrice) ||
-        quantity <= 0 || buyPrice <= 0) {
-
+    if (!coinName || !symbol || !Number.isFinite(quantity) ||
+        !Number.isFinite(buyPrice) || quantity <= 0 || buyPrice <= 0) {
         message.textContent = "Isi semua data dengan benar.";
         return;
     }
 
     saveButton.disabled = true;
-
-    message.textContent = editingAssetId
-        ? "Memperbarui aset..."
-        : "Menyimpan aset...";
+    message.textContent = editingAssetId ? "Memperbarui aset..." : "Menyimpan aset...";
 
     let result;
 
     if (editingAssetId) {
-        result = await supabaseClient
-            .from("portfolio_assets")
-            .update({
-                coin_name: coinName,
-                symbol: symbol,
-                quantity: quantity,
-                buy_price: buyPrice
-            })
-            .eq("id", editingAssetId)
-            .eq("user_id", currentUser.id);
-
+        result = await supabaseClient.from("portfolio_assets")
+            .update({coin_name:coinName,symbol,quantity,buy_price:buyPrice})
+            .eq("id",editingAssetId)
+            .eq("user_id",currentUser.id);
     } else {
-        result = await supabaseClient
-            .from("portfolio_assets")
+        result = await supabaseClient.from("portfolio_assets")
             .insert([{
-                user_id: currentUser.id,
-                coin_name: coinName,
-                symbol: symbol,
-                quantity: quantity,
-                buy_price: buyPrice
+                user_id:currentUser.id,
+                coin_name:coinName,
+                symbol,
+                quantity,
+                buy_price:buyPrice
             }]);
     }
 
@@ -1045,23 +662,36 @@ document.getElementById("addAssetForm").addEventListener("submit", async event =
     }
 
     const wasEditing = Boolean(editingAssetId);
-
     resetAssetFormMode();
-
-    message.textContent = wasEditing
-        ? "Aset berhasil diperbarui!"
-        : "Aset berhasil disimpan!";
+    message.textContent = wasEditing ? "Aset berhasil diperbarui!" : "Aset berhasil disimpan!";
 
     await loadAssets();
 
     setTimeout(() => {
         document.getElementById("assetForm").style.display = "none";
         message.textContent = "";
-    }, 1200);
+    },1200);
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-    const { error } = await supabaseClient.auth.signOut();
+document.getElementById("refreshMarketBtn").addEventListener("click",async () => {
+    const button = document.getElementById("refreshMarketBtn");
+    button.disabled = true;
+    button.textContent = "Mengambil data...";
+
+    // Paksa mengambil data baru, tanpa mengulang proses lain.
+    Object.keys(priceCache).forEach(symbol => delete priceCache[symbol]);
+
+    await Promise.all([
+        loadAssets(true),
+        loadMarketWatch(true)
+    ]);
+
+    button.disabled = false;
+    button.textContent = "↻ Refresh Market";
+});
+
+document.getElementById("logoutBtn").addEventListener("click",async () => {
+    const {error} = await supabaseClient.auth.signOut();
 
     if (error) {
         alert("Logout gagal: " + error.message);
@@ -1072,24 +702,23 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 });
 
 async function startDashboard() {
-    const loggedIn = await checkLogin();
+    try {
+        const loggedIn = await checkLogin();
+        if (!loggedIn) return;
 
-    if (!loggedIn) return;
-
-    await Promise.all([
-        loadAssets(),
-        loadMarketWatch()
-    ]);
+        // Data diambil satu kali saat dashboard dibuka.
+        await Promise.all([
+            loadAssets(),
+            loadMarketWatch()
+        ]);
+    } catch (error) {
+        console.error("Dashboard error:",error);
+        document.getElementById("marketStatus").textContent =
+            "Terjadi kesalahan saat memuat dashboard.";
+    }
 }
 
 startDashboard();
-
-setInterval(() => {
-    if (currentUser) {
-        loadAssets();
-        loadMarketWatch();
-    }
-}, 10 * 60 * 1000);
 </script>
 
 </body>
