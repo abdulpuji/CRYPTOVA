@@ -7,6 +7,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
 * {
@@ -49,6 +50,11 @@ button {
 
 button:hover {
     filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
 }
 
 .logout {
@@ -120,10 +126,6 @@ main {
     margin: 10px 0;
 }
 
-.green {
-    color: #4ade80;
-}
-
 .section {
     margin-top: 25px;
 }
@@ -176,6 +178,12 @@ th {
     font-size: 13px;
 }
 
+.edit-btn {
+    background: #0f766e;
+    padding: 8px 12px;
+    margin-right: 6px;
+}
+
 .delete-btn {
     background: #dc2626;
     padding: 8px 12px;
@@ -211,6 +219,25 @@ label {
 .message {
     color: #fbbf24;
     font-size: 13px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 18px;
+}
+
+.chart-card {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 12px;
+    background: #0b172c;
+    border: 1px solid #293e60;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 300px;
 }
 
 footer {
@@ -304,7 +331,7 @@ footer {
         </div>
 
         <div id="assetForm">
-            <h3>Add New Asset</h3>
+            <h3 id="formTitle">Add New Asset</h3>
 
             <form id="addAssetForm">
                 <label>Coin Name</label>
@@ -351,6 +378,29 @@ footer {
 
         <p id="assetMessage" class="message"></p>
         <p id="lastUpdated" class="muted"></p>
+    </section>
+
+    <section class="section" id="chartsSection">
+        <h2>Portfolio Analytics</h2>
+        <p class="muted">
+            Ringkasan distribusi aset dan riwayat nilai portofolio.
+        </p>
+
+        <div class="chart-grid">
+            <div class="chart-card">
+                <h3>Distribusi Aset</h3>
+                <canvas id="allocationChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Perkembangan Portofolio</h3>
+                <canvas id="historyChart"></canvas>
+                <p class="muted">
+                    Riwayat tersimpan di browser/perangkat ini.
+                    Data mulai tercatat sejak fitur ini digunakan.
+                </p>
+            </div>
+        </div>
     </section>
 
     <section class="section" id="marketSection">
@@ -424,6 +474,9 @@ const money = new Intl.NumberFormat("en-US", {
 let currentUser = null;
 let assets = [];
 let prices = {};
+let editingAssetId = null;
+let allocationChart = null;
+let historyChart = null;
 
 function formatPrice(value) {
     return new Intl.NumberFormat("en-US", {
@@ -507,6 +560,149 @@ async function loadAssets() {
     message.textContent = "";
 }
 
+function savePortfolioSnapshot(totalValue) {
+    if (!currentUser || !Number.isFinite(totalValue)) return [];
+
+    const key = `cryptova_history_${currentUser.id}`;
+    let history = [];
+
+    try {
+        history = JSON.parse(localStorage.getItem(key) || "[]");
+
+        if (!Array.isArray(history)) {
+            history = [];
+        }
+    } catch {
+        history = [];
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    const existing = history.findIndex(item => item.date === today);
+
+    const point = {
+        date: today,
+        value: totalValue
+    };
+
+    if (existing >= 0) {
+        history[existing] = point;
+    } else {
+        history.push(point);
+    }
+
+    history = history.slice(-30);
+
+    localStorage.setItem(key, JSON.stringify(history));
+
+    return history;
+}
+
+function renderPortfolioCharts() {
+    const labels = [];
+    const values = [];
+
+    assets.forEach(asset => {
+        const symbol = asset.symbol.toUpperCase();
+        const quantity = Number(asset.quantity);
+        const currentPrice = prices[symbol]?.price;
+
+        const value = currentPrice != null
+            ? quantity * currentPrice
+            : quantity * Number(asset.buy_price);
+
+        if (value > 0) {
+            labels.push(`${asset.coin_name} (${symbol})`);
+            values.push(value);
+        }
+    });
+
+    const allocationCanvas = document.getElementById("allocationChart");
+
+    if (allocationChart) {
+        allocationChart.destroy();
+    }
+
+    allocationChart = new Chart(allocationCanvas, {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: "bottom",
+                    labels: {
+                        color: "#e2e8f0"
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context =>
+                            `${context.label}: ${money.format(context.raw)}`
+                    }
+                }
+            }
+        }
+    });
+
+    const totalValue = values.reduce((sum, value) => sum + value, 0);
+    const history = savePortfolioSnapshot(totalValue);
+
+    const historyCanvas = document.getElementById("historyChart");
+
+    if (historyChart) {
+        historyChart.destroy();
+    }
+
+    historyChart = new Chart(historyCanvas, {
+        type: "line",
+        data: {
+            labels: history.map(item => item.date),
+            datasets: [{
+                label: "Nilai portofolio (USD)",
+                data: history.map(item => item.value),
+                tension: 0.3,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#e2e8f0"
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: "#94a3b8"
+                    },
+                    grid: {
+                        color: "#263b5e"
+                    }
+                },
+                y: {
+                    ticks: {
+                        color: "#94a3b8",
+                        callback: value =>
+                            "$" + Number(value).toLocaleString("en-US")
+                    },
+                    grid: {
+                        color: "#263b5e"
+                    }
+                }
+            }
+        }
+    });
+}
+
 function renderAssets() {
     const list = document.getElementById("assetList");
     list.replaceChildren();
@@ -520,8 +716,10 @@ function renderAssets() {
     if (assets.length === 0) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
+
         cell.colSpan = 7;
         cell.textContent = "Belum ada aset. Klik Add Asset untuk menambahkan.";
+
         row.appendChild(cell);
         list.appendChild(row);
     }
@@ -570,14 +768,20 @@ function renderAssets() {
         });
 
         const actionCell = document.createElement("td");
-        const deleteButton = document.createElement("button");
 
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className = "edit-btn";
+        editButton.addEventListener("click", () => editAsset(asset));
+
+        const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
         deleteButton.addEventListener("click", () => deleteAsset(asset.id));
 
-        actionCell.appendChild(deleteButton);
+        actionCell.append(editButton, deleteButton);
         row.appendChild(actionCell);
+
         list.appendChild(row);
     });
 
@@ -585,11 +789,15 @@ function renderAssets() {
         money.format(capital);
 
     document.getElementById("marketValue").textContent =
-        marketDataComplete ? money.format(market) : money.format(market) + " *";
+        marketDataComplete
+            ? money.format(market)
+            : money.format(market) + " *";
 
     document.getElementById("lastUpdated").textContent =
         "Pembaruan terakhir: " + new Date().toLocaleString("id-ID") +
         (marketDataComplete ? "" : " | * Sebagian harga belum tersedia.");
+
+    renderPortfolioCharts();
 }
 
 async function loadMarketWatch() {
@@ -631,8 +839,36 @@ async function loadMarketWatch() {
     });
 }
 
+function editAsset(asset) {
+    editingAssetId = asset.id;
+
+    document.getElementById("formTitle").textContent = "Edit Asset";
+    document.getElementById("coinName").value = asset.coin_name || "";
+    document.getElementById("symbol").value = asset.symbol || "";
+    document.getElementById("quantity").value = asset.quantity;
+    document.getElementById("buyPrice").value = asset.buy_price;
+    document.getElementById("saveBtn").textContent = "Update Asset";
+    document.getElementById("formMessage").textContent = "";
+
+    document.getElementById("assetForm").style.display = "block";
+
+    document.getElementById("assetForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function resetAssetFormMode() {
+    editingAssetId = null;
+
+    document.getElementById("formTitle").textContent = "Add New Asset";
+    document.getElementById("saveBtn").textContent = "Save Asset";
+    document.getElementById("addAssetForm").reset();
+}
+
 async function deleteAsset(id) {
-    if (!confirm("Yakin ingin menghapus aset ini?")) return;
+    if (!confirm("Yakin ingin menghapus aset ini?")) {
+        return;
+    }
 
     const { error } = await supabaseClient
         .from("portfolio_assets")
@@ -649,11 +885,14 @@ async function deleteAsset(id) {
 }
 
 document.getElementById("showFormBtn").addEventListener("click", () => {
+    resetAssetFormMode();
     document.getElementById("assetForm").style.display = "block";
 });
 
 document.getElementById("cancelBtn").addEventListener("click", () => {
     document.getElementById("assetForm").style.display = "none";
+    resetAssetFormMode();
+    document.getElementById("formMessage").textContent = "";
 });
 
 document.getElementById("exploreBtn").addEventListener("click", () => {
@@ -669,6 +908,7 @@ document.getElementById("addAssetForm").addEventListener("submit", async event =
     const symbol = document.getElementById("symbol").value.trim().toUpperCase();
     const quantity = Number(document.getElementById("quantity").value);
     const buyPrice = Number(document.getElementById("buyPrice").value);
+
     const message = document.getElementById("formMessage");
     const saveButton = document.getElementById("saveBtn");
 
@@ -676,32 +916,57 @@ document.getElementById("addAssetForm").addEventListener("submit", async event =
         !Number.isFinite(quantity) ||
         !Number.isFinite(buyPrice) ||
         quantity <= 0 || buyPrice <= 0) {
+
         message.textContent = "Isi semua data dengan benar.";
         return;
     }
 
     saveButton.disabled = true;
-    message.textContent = "Menyimpan aset...";
 
-    const { error } = await supabaseClient
-        .from("portfolio_assets")
-        .insert([{
-            user_id: currentUser.id,
-            coin_name: coinName,
-            symbol: symbol,
-            quantity: quantity,
-            buy_price: buyPrice
-        }]);
+    message.textContent = editingAssetId
+        ? "Memperbarui aset..."
+        : "Menyimpan aset...";
+
+    let result;
+
+    if (editingAssetId) {
+        result = await supabaseClient
+            .from("portfolio_assets")
+            .update({
+                coin_name: coinName,
+                symbol: symbol,
+                quantity: quantity,
+                buy_price: buyPrice
+            })
+            .eq("id", editingAssetId)
+            .eq("user_id", currentUser.id);
+
+    } else {
+        result = await supabaseClient
+            .from("portfolio_assets")
+            .insert([{
+                user_id: currentUser.id,
+                coin_name: coinName,
+                symbol: symbol,
+                quantity: quantity,
+                buy_price: buyPrice
+            }]);
+    }
 
     saveButton.disabled = false;
 
-    if (error) {
-        message.textContent = "Gagal menyimpan: " + error.message;
+    if (result.error) {
+        message.textContent = "Gagal menyimpan: " + result.error.message;
         return;
     }
 
-    document.getElementById("addAssetForm").reset();
-    message.textContent = "Aset berhasil disimpan!";
+    const wasEditing = Boolean(editingAssetId);
+
+    resetAssetFormMode();
+
+    message.textContent = wasEditing
+        ? "Aset berhasil diperbarui!"
+        : "Aset berhasil disimpan!";
 
     await loadAssets();
 
