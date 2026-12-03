@@ -3,72 +3,931 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRYPTOVA - Crypto Portfolio</title>
+    <meta name="theme-color" content="#080d18">
 
-    <link rel="stylesheet" href="css/stlye.css"
+    <title>CRYPTOVA - Smart Crypto Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d18;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --green: #00e6a0;
+            --blue: #38bdf8;
+            --muted: #9ba9bd;
+            --panel: #111d30;
+            --border: #26364d;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8,13,24,.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--green);
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-button {
+            padding: 12px 21px;
+            background: var(--green);
+            color: #06131a !important;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 40%,
+                rgba(0,230,160,.13), transparent 32%),
+                radial-gradient(circle at 15% 10%,
+                rgba(56,189,248,.10), transparent 35%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            align-items: center;
+            gap: 35px;
+            padding: 80px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--green);
+            border: 1px solid rgba(0,230,160,.3);
+            background: rgba(0,230,160,.08);
+            border-radius: 30px;
+            padding: 9px 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px,6vw,68px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 570px;
+            margin-bottom: 32px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            padding: 16px 29px;
+            border-radius: 10px;
+            background: linear-gradient(135deg,#00e6a0,#00bd83);
+            color: #06131a;
+            font-weight: bold;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,230,160,.2);
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            margin-left: 12px;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+        }
+
+        /* CRYPTO ILLUSTRATION */
+
+        .visual {
+            min-height: 390px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orb {
+            width: 270px;
+            height: 270px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 125px;
+            background:
+                radial-gradient(circle at 35% 30%,
+                #ffe9a3,#f7931a 55%,#8a3e0b);
+            box-shadow:
+                0 0 60px rgba(247,147,26,.2),
+                inset -15px -18px 35px rgba(0,0,0,.3);
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .coin {
+            position: absolute;
+            padding: 16px 20px;
+            background: rgba(17,29,48,.94);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            font-size: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.3);
+        }
+
+        .coin strong {
+            display: block;
+            margin-top: 5px;
+            color: var(--green);
+        }
+
+        .coin-one {
+            top: 45px;
+            right: 0;
+        }
+
+        .coin-two {
+            bottom: 45px;
+            left: 0;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* MARKET */
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h2 span {
+            color: var(--green);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .market-card {
+            padding: 25px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .market-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green);
+        }
+
+        .market-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .coin-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 24px;
+            background: #26364d;
+        }
+
+        .market-card h3 {
+            font-size: 17px;
+        }
+
+        .market-card small {
+            color: var(--muted);
+        }
+
+        .market-card h2 {
+            font-size: 24px;
+            margin-bottom: 9px;
+        }
+
+        .market-card p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .demo-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: linear-gradient(145deg,#14243a,#0e192b);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: .3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green);
+        }
+
+        .feature-icon {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--green);
+            margin-bottom: 13px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .step {
+            padding: 25px;
+            border-left: 2px solid var(--green);
+            background: rgba(17,29,48,.7);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .step-number {
+            color: var(--green);
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        /* QUESTIONNAIRE */
+
+        .questionnaire {
+            max-width: 760px;
+            margin: auto;
+            padding: 35px;
+            background: linear-gradient(145deg,#14243a,#0d192b);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .questionnaire label {
+            display: block;
+            margin: 22px 0 10px;
+            font-weight: bold;
+            color: #e2e8f0;
+        }
+
+        .questionnaire input,
+        .questionnaire select {
+            width: 100%;
+            padding: 14px;
+            border-radius: 9px;
+            border: 1px solid #344761;
+            background: #080f20;
+            color: white;
+            font-size: 15px;
+        }
+
+        .questionnaire input:focus,
+        .questionnaire select:focus {
+            outline: 1px solid var(--green);
+        }
+
+        .questionnaire button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: var(--green);
+            color: #06131a;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #formMessage {
+            color: var(--green);
+            margin-top: 15px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* FAQ */
+
+        .faq-list {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        details {
+            padding: 20px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 13px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        details p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-top: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 35px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--green);
+        }
+
+        @media(max-width:800px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .visual {
+                min-height: 330px;
+            }
+
+            .orb {
+                width: 220px;
+                height: 220px;
+                font-size: 100px;
+            }
+
+            .market-grid,
+            .features,
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a:not(.nav-button) {
+                display: none;
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero {
+                min-height: auto;
+            }
+
+            .hero-grid {
+                padding: 65px 0 35px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .secondary-btn {
+                display: block;
+                margin: 12px 0 0;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .questionnaire {
+                padding: 22px;
+            }
+
+            .coin-one {
+                right: -5px;
+            }
+
+            .coin-two {
+                left: -5px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <header>
-        <div class="container">
+<header>
+    <div class="container">
+        <nav>
             <div class="logo">CRYPTOVA.</div>
-        </div>
-    </header>
 
-    <section class="hero">
-        <div class="container">
+            <div class="nav-links">
+                <a href="#market">Market</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="login.html" class="nav-button">Login / Register</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <div class="eyebrow">✦ YOUR DIGITAL ASSET COMPANION</div>
 
             <h1>
-                Manage Your <span>Crypto</span><br>
+                Manage Your <span>Crypto</span>
                 Portfolio Smarter.
             </h1>
 
             <p>
-                Track your digital assets, monitor your portfolio,
-                and manage your crypto journey in one place.
+                Satu tempat untuk memantau aset digital,
+                memahami perkembangan pasar, dan mengelola
+                catatan portfolio cryptocurrency kamu.
             </p>
 
-            <a href="login.html" class="btn">
+            <a href="login.html" class="primary-btn">
                 Get Started →
             </a>
 
+            <a href="#features" class="secondary-btn">
+                Explore Features ↓
+            </a>
         </div>
-    </section>
 
-    <section class="features">
-        <div class="container">
+        <div class="visual">
+            <div class="orb">₿</div>
+
+            <div class="coin coin-one">
+                ◈ Ethereum
+                <strong>ETH</strong>
+            </div>
+
+            <div class="coin coin-two">
+                ◎ Solana
+                <strong>SOL</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MARKET -->
+
+<section class="section" id="market">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Explore <span>Crypto Assets</span></h2>
+            <p>Kenali beberapa aset digital populer.</p>
+        </div>
+
+        <div class="market-grid">
+
+            <div class="market-card">
+                <div class="market-top">
+                    <div class="coin-icon">₿</div>
+                    <div>
+                        <h3>Bitcoin</h3>
+                        <small>BTC</small>
+                    </div>
+                </div>
+                <h2>Bitcoin</h2>
+                <p>Digital asset overview</p>
+            </div>
+
+            <div class="market-card">
+                <div class="market-top">
+                    <div class="coin-icon">Ξ</div>
+                    <div>
+                        <h3>Ethereum</h3>
+                        <small>ETH</small>
+                    </div>
+                </div>
+                <h2>Ethereum</h2>
+                <p>Blockchain ecosystem overview</p>
+            </div>
+
+            <div class="market-card">
+                <div class="market-top">
+                    <div class="coin-icon">◎</div>
+                    <div>
+                        <h3>Solana</h3>
+                        <small>SOL</small>
+                    </div>
+                </div>
+                <h2>Solana</h2>
+                <p>Digital asset overview</p>
+            </div>
+
+        </div>
+
+        <p class="demo-note">
+            Informasi ini merupakan pengenalan aset, bukan harga pasar real-time.
+        </p>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Why Choose <span>CRYPTOVA?</span></h2>
+            <p>Fitur untuk membantu kamu memahami dan memantau portfolio.</p>
+        </div>
+
+        <div class="features">
 
             <div class="feature-card">
-                <h3>📊 Portfolio Tracking</h3>
+                <div class="feature-icon">📊</div>
+                <h3>Portfolio Tracking</h3>
                 <p>
-                    Monitor your crypto assets
-                    in one simple dashboard.
+                    Pantau jumlah aset, nilai portfolio,
+                    dan perkembangan catatan aset dalam satu dashboard.
                 </p>
             </div>
 
             <div class="feature-card">
-                <h3>₿ Crypto Assets</h3>
+                <div class="feature-icon">💎</div>
+                <h3>Crypto Assets</h3>
                 <p>
-                    Organize Bitcoin, Ethereum,
-                    and other digital assets.
+                    Kelola informasi Bitcoin, Ethereum,
+                    dan berbagai aset digital lainnya.
                 </p>
             </div>
 
             <div class="feature-card">
-                <h3>🔒 Secure Account</h3>
+                <div class="feature-icon">🔐</div>
+                <h3>Personal Account</h3>
                 <p>
-                    Keep your portfolio data
-                    connected to your personal account.
+                    Hubungkan portfolio dengan akun pribadi
+                    melalui sistem autentikasi.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Portfolio Analytics</h3>
+                <p>
+                    Lihat visualisasi dan ringkasan
+                    portfolio melalui grafik.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Market Watch</h3>
+                <p>
+                    Kenali perkembangan informasi
+                    beberapa aset digital populer.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Easy Management</h3>
+                <p>
+                    Tambahkan, perbarui, dan hapus
+                    catatan aset dengan mudah.
                 </p>
             </div>
 
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        © 2026 CRYPTOVA. All rights reserved.
-    </footer>
+<!-- HOW IT WORKS -->
 
-</body>
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>How It <span>Works</span></h2>
+            <p>Mulai mengenal dashboard CRYPTOVA dalam tiga langkah.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Create Your Account</h3>
+                <p>Buat akun pribadi untuk mengakses dashboard.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Add Your Assets</h3>
+                <p>Masukkan informasi aset yang ingin kamu pantau.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Track Your Portfolio</h3>
+                <p>Lihat ringkasan dan grafik portfolio kamu.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- USER QUESTIONNAIRE -->
+
+<section class="section" id="questionnaire">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Let's Know <span>You Better</span></h2>
+            <p>
+                Ceritakan sedikit tentang dirimu agar kami
+                dapat memahami kebutuhan pengguna CRYPTOVA.
+            </p>
+        </div>
+
+        <form class="questionnaire" id="userForm">
+
+            <label for="userName">1. Apa nama panggilan kamu?</label>
+            <input
+                type="text"
+                id="userName"
+                placeholder="Masukkan nama panggilan"
+                maxlength="40"
+                required
+            >
+
+            <label for="experience">2. Seberapa jauh kamu mengenal cryptocurrency?</label>
+            <select id="experience" required>
+                <option value="">Pilih pengalaman</option>
+                <option>Pemula</option>
+                <option>Menengah</option>
+                <option>Berpengalaman</option>
+            </select>
+
+            <label for="purpose">3. Apa tujuan kamu menggunakan CRYPTOVA?</label>
+            <select id="purpose" required>
+                <option value="">Pilih tujuan</option>
+                <option>Memantau portfolio</option>
+                <option>Belajar cryptocurrency</option>
+                <option>Memahami perkembangan pasar</option>
+                <option>Mengelola catatan aset digital</option>
+            </select>
+
+            <label for="favorite">4. Aset digital apa yang menarik perhatianmu?</label>
+            <select id="favorite" required>
+                <option value="">Pilih aset</option>
+                <option>Bitcoin (BTC)</option>
+                <option>Ethereum (ETH)</option>
+                <option>Solana (SOL)</option>
+                <option>Lainnya</option>
+            </select>
+
+            <label for="currency">5. Mata uang tampilan pilihanmu?</label>
+            <select id="currency" required>
+                <option value="">Pilih mata uang</option>
+                <option value="IDR">Rupiah (IDR)</option>
+                <option value="USD">US Dollar (USD)</option>
+            </select>
+
+            <button type="submit">Submit My Answers →</button>
+
+            <p id="formMessage" role="status"></p>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section">
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Frequently Asked <span>Questions</span></h2>
+            <p>Beberapa hal yang perlu kamu ketahui.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <details>
+                <summary>Apa itu CRYPTOVA?</summary>
+                <p>
+                    CRYPTOVA adalah dashboard untuk mencatat,
+                    memantau, dan memahami portfolio aset digital.
+                </p>
+            </details>
+
+            <details>
+                <summary>Apakah CRYPTOVA merupakan aplikasi trading?</summary>
+                <p>
+                    Tidak. CRYPTOVA versi ini berfokus pada
+                    pemantauan dan pengelolaan informasi portfolio,
+                    bukan melakukan transaksi cryptocurrency.
+                </p>
+            </details>
+
+            <details>
+                <summary>Apakah saya perlu membuat akun?</summary>
+                <p>
+                    Ya. Akun diperlukan untuk masuk dan mengakses
+                    dashboard portfolio pribadi.
+                </p>
+            </details>
+
+            <details>
+                <summary>Apakah data portfolio saya dapat disimpan?</summary>
+                <p>
+                    Data portfolio dapat disimpan melalui akun
+                    pengguna yang terhubung dengan database CRYPTOVA.
+                </p>
+            </details>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="logo">CRYPTOVA.</div>
+        <p style="margin-top:15px;">
+            Your Digital Asset Companion.
+        </p>
+        <p style="margin-top:15px;">
+            © 2026 CRYPTOVA. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+<script>
+    const userForm = document.getElementById("userForm");
+
+    userForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const profile = {
+            name: document.getElementById("userName").value.trim(),
+            experience: document.getElementById("experience").value,
+            purpose: document.getElementById("purpose").value,
+            favorite: document.getElementById("favorite").value,
+            currency: document.getElementById("currency").value
+        };
+
+        localStorage.setItem(
+            "cryptova_user_profile",
+            JSON.stringify(profile)
+        );
+
+        document.getElementById("formMessage").textContent =
+            "Terima kasih, " + profile.name +
+            "! Jawaban kamu berhasil disimpan di browser ini.";
+
+        userForm.reset();
+    });
+</script>
+
 </body>
 </html>
